@@ -103,6 +103,8 @@ public class DialogueEditorScreen extends Screen {
     }
 
     private void save() {
+        // відповідь із порожнім текстом вважається видаленою
+        file.dialogue.nodes.values().forEach(n -> n.options.removeIf(o -> o.text.isBlank()));
         if (Json.GSON.toJson(file).getBytes(StandardCharsets.UTF_8).length > 32000) {
             tooBig = true;
             return;
