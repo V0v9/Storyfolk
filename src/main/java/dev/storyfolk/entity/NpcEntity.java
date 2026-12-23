@@ -120,6 +120,7 @@ public class NpcEntity extends PathfinderMob {
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
 
+        targetSelector.addGoal(1, new NpcGuardGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this) {
             @Override
             public boolean canUse() {
@@ -278,6 +279,7 @@ public class NpcEntity extends PathfinderMob {
         super.aiStep();
         if (level().isClientSide) return;
         if (talkTicks > 0) tickTalking();
+        if (isSleeping() && (getTarget() != null || talkTicks > 0 || !"SCHEDULE".equals(profile.behavior))) stopSleeping();
         if (tickCount % 40 == 0 && getTarget() == null && getHealth() < getMaxHealth()) heal(1.0F);
         if (speechTicks > 0 && --speechTicks == 0) entityData.set(SPEECH, "");
         if (!profile.barks.isEmpty() && --speechDelay <= 0) {

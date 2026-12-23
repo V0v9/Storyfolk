@@ -29,6 +29,16 @@ public class NpcBowGoal extends Goal {
     }
 
     @Override
+    public void start() {
+        npc.setAggressive(true);
+    }
+
+    @Override
+    public void stop() {
+        npc.setAggressive(false);
+    }
+
+    @Override
     public void tick() {
         LivingEntity target = npc.getTarget();
         if (target == null) return;

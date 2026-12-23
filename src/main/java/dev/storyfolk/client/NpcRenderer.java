@@ -4,6 +4,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.storyfolk.entity.NpcEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.model.HumanoidArmorModel;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -31,7 +36,19 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
     public void render(NpcEntity npc, float yaw, float partialTicks, PoseStack pose,
                        MultiBufferSource buffer, int light) {
         model = npc.slim() ? slimModel : wideModel;
+        model.rightArmPose = armPose(npc, InteractionHand.MAIN_HAND);
+        model.leftArmPose = armPose(npc, InteractionHand.OFF_HAND);
+        model.crouching = npc.isCrouching();
         super.render(npc, yaw, partialTicks, pose, buffer, light);
+    }
+
+    private static HumanoidModel.ArmPose armPose(NpcEntity npc, InteractionHand hand) {
+        ItemStack stack = npc.getItemInHand(hand);
+        if (stack.isEmpty()) return HumanoidModel.ArmPose.EMPTY;
+        HumanoidModel.ArmPose custom = IClientItemExtensions.of(stack).getArmPose(npc, hand, stack);
+        if (custom != null) return custom;
+        if (stack.getItem() instanceof BowItem && npc.isAggressive()) return HumanoidModel.ArmPose.BOW_AND_ARROW;
+        return HumanoidModel.ArmPose.ITEM;
     }
 
     @Override

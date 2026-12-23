@@ -13,5 +13,16 @@
   "key.categories.frontline": "Frontline Arms",
   "key.frontline.reload": "Reload",
   "frontline.no_ammo": "Out of ammo",
-  "frontline.hint": "LMB fire, RMB aim, R reload"
+  "frontline.hint": "LMB fire, RMB aim, R reload, B mode, V attach",
+  "item.frontline.grenade": "Frag grenade",
+  "item.frontline.suppressor": "Suppressor",
+  "item.frontline.extended_mag": "Extended magazine",
+  "item.frontline.grip": "Grip",
+  "key.frontline.mode": "Fire mode",
+  "key.frontline.attach": "Attach (from offhand)",
+  "frontline.mode.semi": "Semi-automatic",
+  "frontline.mode.auto": "Automatic",
+  "subtitles.frontline.shot": "Gunshot",
+  "subtitles.frontline.reload": "Weapon reload",
+  "entity.frontline.grenade": "Frag grenade"
 }

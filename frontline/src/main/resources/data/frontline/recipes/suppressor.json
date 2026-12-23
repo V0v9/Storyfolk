@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["III", "W  ", "III"], "key": {"I": {"item": "minecraft:iron_ingot"}, "W": {"item": "minecraft:black_wool"}}, "result": {"item": "frontline:suppressor", "count": 1}}

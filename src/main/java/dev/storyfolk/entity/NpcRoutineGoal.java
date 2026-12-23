@@ -1,6 +1,8 @@
 package dev.storyfolk.entity;
 
 import dev.storyfolk.core.NpcProfile;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
@@ -84,10 +86,19 @@ public class NpcRoutineGoal extends Goal {
     private void schedule(NpcProfile profile) {
         boolean day = npc.level().getDayTime() % 24000L < 12000L;
         if (day) {
+            if (npc.isSleeping()) npc.stopSleeping();
             wander(profile.work != null ? profile.work : profile.home, 4);
         } else if (profile.home != null) {
+            if (npc.isSleeping()) return;
+            BlockPos bed = new BlockPos(profile.home[0], profile.home[1], profile.home[2]);
+            // точка дому може бути на ліжку або одразу над ним
+            if (!(npc.level().getBlockState(bed).getBlock() instanceof BedBlock)) bed = bed.below();
+            boolean hasBed = npc.level().getBlockState(bed).getBlock() instanceof BedBlock;
             if (distanceTo(profile.home) > 4.0D) moveTo(profile.home);
-            else npc.getNavigation().stop();
+            else {
+                npc.getNavigation().stop();
+                if (hasBed) npc.startSleeping(bed);
+            }
         }
     }
 

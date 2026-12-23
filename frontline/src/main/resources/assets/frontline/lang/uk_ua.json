@@ -13,5 +13,16 @@
   "key.categories.frontline": "Frontline Arms",
   "key.frontline.reload": "Перезарядка",
   "frontline.no_ammo": "Немає набоїв",
-  "frontline.hint": "ЛКМ вогонь, ПКМ приціл, R перезарядка"
+  "frontline.hint": "ЛКМ вогонь, ПКМ приціл, R перезарядка, B режим, V обвіс",
+  "item.frontline.grenade": "Осколкова граната",
+  "item.frontline.suppressor": "Глушник",
+  "item.frontline.extended_mag": "Збільшений магазин",
+  "item.frontline.grip": "Рукоятка",
+  "key.frontline.mode": "Режим стрільби",
+  "key.frontline.attach": "Обвіс (з лівої руки)",
+  "frontline.mode.semi": "Одиночний вогонь",
+  "frontline.mode.auto": "Автоматичний вогонь",
+  "subtitles.frontline.shot": "Постріл",
+  "subtitles.frontline.reload": "Перезарядка зброї",
+  "entity.frontline.grenade": "Осколкова граната"
 }

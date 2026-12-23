@@ -1,0 +1,92 @@
+{
+ "shot_rifle": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_rifle",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "shot_ak": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_ak",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "shot_smg": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_smg",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "shot_pistol": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_pistol",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "shot_shotgun": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_shotgun",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "shot_sniper": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_sniper",
+    "attenuation_distance": 96
+   }
+  ]
+ },
+ "shot_suppressed": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:shot_suppressed",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "reload": {
+  "subtitle": "subtitles.frontline.reload",
+  "sounds": [
+   {
+    "name": "frontline:reload",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "empty": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:empty",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "hit": {
+  "subtitle": "subtitles.frontline.shot",
+  "sounds": [
+   {
+    "name": "frontline:hit",
+    "attenuation_distance": 16
+   }
+  ]
+ }
+}
