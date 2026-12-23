@@ -1,0 +1,17 @@
+{
+  "item.frontline.m4a1": "M4A1",
+  "item.frontline.ak47": "AK-47",
+  "item.frontline.mp5": "MP5",
+  "item.frontline.m1911": "M1911",
+  "item.frontline.m870": "M870",
+  "item.frontline.awm": "AWM",
+  "item.frontline.rifle_ammo": "Гвинтівкові набої",
+  "item.frontline.pistol_ammo": "Пістолетні набої",
+  "item.frontline.shotgun_shell": "Дробові набої",
+  "item.frontline.sniper_ammo": "Снайперські набої",
+  "itemGroup.frontline": "Frontline Arms",
+  "key.categories.frontline": "Frontline Arms",
+  "key.frontline.reload": "Перезарядка",
+  "frontline.no_ammo": "Немає набоїв",
+  "frontline.hint": "ЛКМ вогонь, ПКМ приціл, R перезарядка"
+}

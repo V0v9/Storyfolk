@@ -58,5 +58,16 @@
   "storyfolk.template.no_npc": "No NPC nearby",
   "storyfolk.template.saved": "Template %s saved",
   "storyfolk.template.failed": "Could not process template %s",
-  "storyfolk.reset": "Progress of %s reset"
+  "storyfolk.reset": "Progress of %s reset",
+  "storyfolk.editor.scale": "Size",
+  "storyfolk.editor.respawn": "Resp.s",
+  "storyfolk.editor.dialogue_edit": "Edit dialogue",
+  "storyfolk.dialogue.editor": "Dialogue editor",
+  "storyfolk.dialogue.node": "Node: %s",
+  "storyfolk.dialogue.add": "Add",
+  "storyfolk.dialogue.text": "Node text",
+  "storyfolk.dialogue.columns": "Reply / next node / action (e.g. open_shop market)",
+  "storyfolk.dialogue.saved": "Dialogue %s saved",
+  "storyfolk.dialogue.no_permission": "Only operators can edit dialogues",
+  "storyfolk.dialogue.too_big": "Dialogue too large: edit the JSON file"
 }

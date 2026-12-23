@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["III", " I "], "key": {"I": {"item": "minecraft:iron_ingot"}}, "result": {"item": "frontline:m1911", "count": 1}}

@@ -6,6 +6,10 @@ import dev.storyfolk.Json;
 import dev.storyfolk.ModRegistry;
 import dev.storyfolk.core.NpcProfile;
 import dev.storyfolk.item.NpcWandItem;
+import dev.storyfolk.core.Faction;
+import dev.storyfolk.server.ContentManager;
+import dev.storyfolk.server.StoryData;
+import net.minecraft.world.item.BowItem;
 import dev.storyfolk.server.StoryService;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -56,6 +60,9 @@ public class NpcEntity extends PathfinderMob {
     private static final EntityDataAccessor<String> SPEECH =
             SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.STRING);
 
+    private static final EntityDataAccessor<Float> SCALE =
+            SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.FLOAT);
+
     private NpcProfile profile = new NpcProfile();
     private Player talkPartner;
     private int talkTicks;
@@ -97,7 +104,18 @@ public class NpcEntity extends PathfinderMob {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new OpenDoorGoal(this, true));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true));
+        goalSelector.addGoal(2, new NpcBowGoal(this));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true) {
+            @Override
+            public boolean canUse() {
+                return !hasBow() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return !hasBow() && super.canContinueToUse();
+            }
+        });
         goalSelector.addGoal(3, new NpcRoutineGoal(this));
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -114,8 +132,38 @@ public class NpcEntity extends PathfinderMob {
                 return profile.fightsMonsters && super.canUse();
             }
         });
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, NpcEntity.class, 10, true, false,
+                target -> target instanceof NpcEntity other && isEnemy(other)));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
                 target -> target instanceof ServerPlayer player && StoryService.isHostile(player, profile.faction)));
+    }
+
+    public boolean hasBow() {
+        return getMainHandItem().getItem() instanceof BowItem;
+    }
+
+    private boolean isEnemy(NpcEntity other) {
+        Faction own = ContentManager.factions().get(profile.faction);
+        return own != null && own.enemies != null && own.enemies.contains(other.profile.faction);
+    }
+
+    @Override
+    public float getScale() {
+        return entityData.get(SCALE);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (SCALE.equals(key)) refreshDimensions();
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if (level() instanceof ServerLevel server && profile.respawnSeconds > 0 && !isRemoved() && !dead) {
+            StoryData.get(server.getServer()).scheduleRespawn(server, profile);
+        }
+        super.die(source);
     }
 
     @Override
@@ -126,6 +174,7 @@ public class NpcEntity extends PathfinderMob {
         entityData.define(SLIM, false);
         entityData.define(TITLE, "");
         entityData.define(SPEECH, "");
+        entityData.define(SCALE, 1.0F);
     }
 
     public NpcProfile profile() {
@@ -148,6 +197,8 @@ public class NpcEntity extends PathfinderMob {
         setBase(Attributes.MOVEMENT_SPEED, profile.speed);
         entityData.set(TITLE, profile.title);
         entityData.set(SLIM, profile.slim);
+        entityData.set(SCALE, (float) profile.scale);
+        refreshDimensions();
     }
 
     private void setBase(Attribute attribute, double value) {

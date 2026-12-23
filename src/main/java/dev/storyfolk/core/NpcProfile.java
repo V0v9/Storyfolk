@@ -17,6 +17,8 @@ public class NpcProfile {
     public double damage = 3;
     public double speed = 0.25;
     public int wanderRadius = 8;
+    public double scale = 1;
+    public int respawnSeconds;
     public boolean invulnerable = true;
     public boolean fightsMonsters;
     public boolean retaliates = true;
@@ -44,6 +46,8 @@ public class NpcProfile {
         damage = clamp(damage, 0, 200);
         speed = clamp(speed, 0.05, 0.8);
         wanderRadius = (int) clamp(wanderRadius, 1, 48);
+        scale = clamp(scale, 0.3, 3);
+        respawnSeconds = (int) clamp(respawnSeconds, 0, 86400);
         if (home != null && home.length != 3) home = null;
         if (work != null && work.length != 3) work = null;
         if (patrol == null) patrol = new ArrayList<>();

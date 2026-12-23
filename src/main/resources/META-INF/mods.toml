@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="storyfolk"
-version="0.1.0"
+version="0.2.0"
 displayName="StoryFolk"
 description='''NPC з діалогами, квестами, магазинами, фракціями та розкладом.'''
 

@@ -58,5 +58,16 @@
   "storyfolk.template.no_npc": "Поруч немає NPC",
   "storyfolk.template.saved": "Шаблон %s збережено",
   "storyfolk.template.failed": "Не вдалося обробити шаблон %s",
-  "storyfolk.reset": "Прогрес гравця %s скинуто"
+  "storyfolk.reset": "Прогрес гравця %s скинуто",
+  "storyfolk.editor.scale": "Розмір",
+  "storyfolk.editor.respawn": "Відр.с",
+  "storyfolk.editor.dialogue_edit": "Редагувати діалог",
+  "storyfolk.dialogue.editor": "Редактор діалогу",
+  "storyfolk.dialogue.node": "Репліка: %s",
+  "storyfolk.dialogue.add": "Додати",
+  "storyfolk.dialogue.text": "Текст репліки",
+  "storyfolk.dialogue.columns": "Відповідь / куди далі / дія (напр. open_shop market)",
+  "storyfolk.dialogue.saved": "Діалог %s збережено",
+  "storyfolk.dialogue.no_permission": "Редагувати діалоги може лише оператор",
+  "storyfolk.dialogue.too_big": "Діалог завеликий: редагуй JSON-файл"
 }

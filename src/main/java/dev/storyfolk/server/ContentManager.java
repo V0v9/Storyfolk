@@ -128,6 +128,27 @@ public final class ContentManager {
         return result;
     }
 
+    public static boolean validId(String id) {
+        return id != null && id.matches("[a-z0-9_\\-]{1,40}");
+    }
+
+    /** Записує діалог з ігрового редактора. Повертає список помилок. */
+    public static List<String> saveDialogue(String id, Dialogue dialogue) {
+        if (!validId(id)) return List.of("id: лише a-z, 0-9, _ та -");
+        if (dialogue == null) return List.of("порожній діалог");
+        List<String> problems = Validator.checkDialogue(dialogue);
+        if (!problems.isEmpty()) return problems;
+        try {
+            Path file = root().resolve("dialogues").resolve(id + ".json");
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, Json.GSON.toJson(dialogue), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            return List.of(String.valueOf(e.getMessage()));
+        }
+        dialogues.put(id, dialogue);
+        return List.of();
+    }
+
     private static Path template(String name) {
         if (!name.matches("[A-Za-z0-9_\\-]{1,40}")) return null;
         return root().resolve("templates").resolve(name + ".json");

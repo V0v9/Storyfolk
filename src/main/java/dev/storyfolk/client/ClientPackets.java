@@ -1,6 +1,7 @@
 package dev.storyfolk.client;
 
 import dev.storyfolk.Json;
+import dev.storyfolk.client.screen.DialogueEditorScreen;
 import dev.storyfolk.client.screen.DialogueScreen;
 import dev.storyfolk.client.screen.NpcEditorScreen;
 import dev.storyfolk.client.screen.ShopScreen;
@@ -21,6 +22,8 @@ public final class ClientPackets {
         Minecraft minecraft = Minecraft.getInstance();
         switch (op) {
             case "editor" -> minecraft.setScreen(new NpcEditorScreen(Json.GSON.fromJson(json, Views.Editor.class)));
+            case "dlg" -> minecraft.setScreen(new DialogueEditorScreen(
+                    Json.GSON.fromJson(json, Views.DialogueFile.class)));
             case "talk" -> minecraft.setScreen(new DialogueScreen(Json.GSON.fromJson(json, Views.Talk.class)));
             case "shop" -> {
                 Views.Store store = Json.GSON.fromJson(json, Views.Store.class);

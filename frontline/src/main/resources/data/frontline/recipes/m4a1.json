@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["IBI", " I "], "key": {"I": {"item": "minecraft:iron_ingot"}, "B": {"item": "minecraft:iron_block"}}, "result": {"item": "frontline:m4a1", "count": 1}}

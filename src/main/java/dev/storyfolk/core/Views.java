@@ -24,6 +24,11 @@ public final class Views {
         public boolean delete;
     }
 
+    public static class DialogueFile {
+        public String id = "";
+        public Dialogue dialogue;
+    }
+
     public static class Talk {
         public String name = "";
         public String title = "";

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["G", "P", "C"], "key": {"G": {"item": "minecraft:gold_ingot"}, "C": {"item": "minecraft:copper_ingot"}, "P": {"item": "minecraft:gunpowder"}}, "result": {"item": "frontline:sniper_ammo", "count": 8}}

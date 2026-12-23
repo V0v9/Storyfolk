@@ -1,0 +1,17 @@
+{
+  "item.frontline.m4a1": "M4A1",
+  "item.frontline.ak47": "AK-47",
+  "item.frontline.mp5": "MP5",
+  "item.frontline.m1911": "M1911",
+  "item.frontline.m870": "M870",
+  "item.frontline.awm": "AWM",
+  "item.frontline.rifle_ammo": "Rifle ammo",
+  "item.frontline.pistol_ammo": "Pistol ammo",
+  "item.frontline.shotgun_shell": "Shotgun shells",
+  "item.frontline.sniper_ammo": "Sniper ammo",
+  "itemGroup.frontline": "Frontline Arms",
+  "key.categories.frontline": "Frontline Arms",
+  "key.frontline.reload": "Reload",
+  "frontline.no_ammo": "Out of ammo",
+  "frontline.hint": "LMB fire, RMB aim, R reload"
+}

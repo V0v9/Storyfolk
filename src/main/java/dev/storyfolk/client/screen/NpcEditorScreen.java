@@ -35,7 +35,7 @@ public class NpcEditorScreen extends Screen {
     @Override
     protected void init() {
         left = width / 2 - 155;
-        top = Math.max(0, height / 2 - 118);
+        top = Math.max(0, height / 2 - 120);
         boxes.clear();
         confirmDelete = false;
 
@@ -59,11 +59,15 @@ public class NpcEditorScreen extends Screen {
         toggle(left + 156, row(6), 154, "retaliates",
                 () -> profile.retaliates, () -> profile.retaliates = !profile.retaliates);
 
+        small(0, "scale", profile.scale, v -> profile.scale = v);
+        small(1, "respawn", profile.respawnSeconds, v -> profile.respawnSeconds = (int) v);
         toggle(left, row(8), 90, "slim", () -> profile.slim, () -> profile.slim = !profile.slim);
         button(left + 93, row(8), 124, Component.translatable("storyfolk.editor.equipment"),
                 b -> send(true, false, false));
         button(left + 220, row(8), 90, Component.translatable("storyfolk.editor.clear_patrol"),
                 b -> send(false, false, true));
+
+        button(left, row(10), 310, Component.translatable("storyfolk.editor.dialogue_edit"), b -> editDialogue());
 
         button(left, row(9), 154, Component.translatable("storyfolk.editor.save"), b -> {
             send(false, false, false);
@@ -81,12 +85,39 @@ public class NpcEditorScreen extends Screen {
         button(left + 234, row(9), 76, Component.translatable("gui.cancel"), b -> onClose());
     }
 
+    /** Два короткі поля поряд з "Радіус" не вміщуються, тому вони вузькі під кнопками. */
+    private void small(int column, String key, double value, DoubleConsumer setter) {
+        int x = left + 156 + column * 78;
+        String text = value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
+        EditBox box = new EditBox(font, x + 46, row(11), 28, 16,
+                Component.translatable("storyfolk.editor." + key));
+        box.setMaxLength(5);
+        box.setValue(text);
+        box.setResponder(typed -> {
+            try {
+                setter.accept(Double.parseDouble(typed.replace(',', '.')));
+            } catch (NumberFormatException ignored) {
+                // чекаємо, доки гравець допише число
+            }
+        });
+        boxes.add(box);
+        addRenderableWidget(box);
+    }
+
+    private void editDialogue() {
+        Views.DialogueFile file = new Views.DialogueFile();
+        file.id = profile.dialogue.isEmpty() ? "dialogue_" + data.entityId : profile.dialogue;
+        profile.dialogue = file.id;
+        send(false, false, false);
+        Network.toServer("dlg_open", file);
+    }
+
     private int row(int index) {
-        return top + 16 + index * 22;
+        return top + 14 + index * 19;
     }
 
     private void box(int row, int boxWidth, String value, int max, Consumer<String> setter) {
-        EditBox box = new EditBox(font, left + 72, row(row) + 1, boxWidth, 18,
+        EditBox box = new EditBox(font, left + 72, row(row) + 1, boxWidth, 16,
                 Component.translatable("storyfolk.editor." + LABELS[row]));
         box.setMaxLength(max);
         box.setValue(value);
@@ -107,7 +138,7 @@ public class NpcEditorScreen extends Screen {
     }
 
     private void button(int x, int y, int buttonWidth, Component text, Button.OnPress action) {
-        addRenderableWidget(Button.builder(text, action).bounds(x, y, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(text, action).bounds(x, y, buttonWidth, 18).build());
     }
 
     private static List<String> withNone(List<String> values) {
@@ -166,6 +197,8 @@ public class NpcEditorScreen extends Screen {
             graphics.drawString(font, Component.translatable("storyfolk.editor." + LABELS[i]),
                     left, row(i) + 6, 0xC0C0C0);
         }
+        graphics.drawString(font, Component.translatable("storyfolk.editor.scale"), left + 156, row(11) + 5, 0xC0C0C0);
+        graphics.drawString(font, Component.translatable("storyfolk.editor.respawn"), left + 234, row(11) + 5, 0xC0C0C0);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 

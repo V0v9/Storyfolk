@@ -103,6 +103,8 @@ public final class StoryService {
                 case "choose" -> choose(player, Json.GSON.fromJson(json, Views.Pick.class).index);
                 case "buy" -> buy(player, Json.GSON.fromJson(json, Views.Pick.class).index);
                 case "close" -> end(player);
+                case "dlg_open" -> openDialogueEditor(player, Json.GSON.fromJson(json, Views.DialogueFile.class));
+                case "dlg_save" -> saveDialogue(player, Json.GSON.fromJson(json, Views.DialogueFile.class));
                 default -> StoryFolk.LOGGER.warn("Невідомий пакет {}", op);
             }
         } catch (RuntimeException e) {
@@ -150,6 +152,29 @@ public final class StoryService {
             return npc;
         }
         return null;
+    }
+
+    // Діалог може містити команди з повними правами, тому тут потрібен оператор, а не лише творчий режим.
+    private static boolean mayWrite(ServerPlayer player) {
+        if (player.hasPermissions(2)) return true;
+        player.sendSystemMessage(Component.translatable("storyfolk.dialogue.no_permission"));
+        return false;
+    }
+
+    private static void openDialogueEditor(ServerPlayer player, Views.DialogueFile request) {
+        if (request == null || !mayWrite(player) || !ContentManager.validId(request.id)) return;
+        request.dialogue = ContentManager.dialogues().get(request.id);
+        Network.toPlayer(player, "dlg", request);
+    }
+
+    private static void saveDialogue(ServerPlayer player, Views.DialogueFile request) {
+        if (request == null || !mayWrite(player)) return;
+        List<String> problems = ContentManager.saveDialogue(request.id, request.dialogue);
+        if (problems.isEmpty()) {
+            player.sendSystemMessage(Component.translatable("storyfolk.dialogue.saved", request.id));
+        } else {
+            problems.forEach(problem -> player.sendSystemMessage(Component.literal(problem)));
+        }
     }
 
     // ---------- діалоги ----------

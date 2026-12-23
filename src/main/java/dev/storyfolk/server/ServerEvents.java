@@ -46,6 +46,13 @@ public final class ServerEvents {
     }
 
     @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.getServer().getTickCount() % 20 == 0) {
+            StoryData.get(event.getServer()).tickRespawns(event.getServer());
+        }
+    }
+
+    @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         StoryService.forget(event.getEntity().getUUID());
     }

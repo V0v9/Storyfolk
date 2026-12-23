@@ -35,6 +35,12 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
     }
 
     @Override
+    protected void scale(NpcEntity npc, PoseStack pose, float partialTicks) {
+        float scale = npc.getScale();
+        pose.scale(scale, scale, scale);
+    }
+
+    @Override
     public ResourceLocation getTextureLocation(NpcEntity npc) {
         return SkinResolver.resolve(npc);
     }
