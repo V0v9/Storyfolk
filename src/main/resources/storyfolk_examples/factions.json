@@ -1,0 +1,3 @@
+{
+  "village": { "name": "Село", "start": 0, "hostileBelow": -50, "killPenalty": 30 }
+}

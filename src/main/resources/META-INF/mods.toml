@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="storyfolk"
+version="0.1.0"
+displayName="StoryFolk"
+description='''NPC з діалогами, квестами, магазинами, фракціями та розкладом.'''
+
+[[dependencies.storyfolk]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.storyfolk]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,13 @@
+{
+  "title": "Замовлення пекаря",
+  "description": "Торговцю потрібна пшениця. Квест можна повторювати.",
+  "repeatable": true,
+  "cooldownSeconds": 1200,
+  "objectives": [
+    { "type": "collect", "target": "minecraft:wheat", "count": 16, "text": "Пшениця" }
+  ],
+  "rewards": [
+    { "type": "give_item", "id": "minecraft:emerald", "amount": 3 },
+    { "type": "reputation", "id": "village", "amount": 10 }
+  ]
+}

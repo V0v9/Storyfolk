@@ -1,0 +1,29 @@
+{
+  "start": "hello",
+  "entries": [
+    { "conditions": [ { "type": "quest", "id": "zombie_hunt", "value": "ready" } ], "node": "report" },
+    { "conditions": [ { "type": "quest", "id": "zombie_hunt", "value": "active" } ], "node": "waiting" }
+  ],
+  "nodes": {
+    "hello": {
+      "text": "Вітаю, {player}. Я {npc}. Ночами біля села блукають мерці.",
+      "options": [
+        {
+          "text": "Я допоможу.",
+          "conditions": [ { "type": "quest", "id": "zombie_hunt", "value": "none" } ],
+          "actions": [ { "type": "start_quest", "id": "zombie_hunt" } ],
+          "next": "thanks"
+        },
+        { "text": "Бувай." }
+      ]
+    },
+    "thanks": { "text": "Дякую. Повертайся, коли впораєшся.", "options": [ { "text": "Добре." } ] },
+    "waiting": { "text": "Зомбі ще бродять. Будь обережний.", "options": [ { "text": "Я працюю над цим." } ] },
+    "report": {
+      "text": "Бачу, ти впорався!",
+      "options": [
+        { "text": "Де моя нагорода?", "actions": [ { "type": "finish_quest", "id": "zombie_hunt" } ] }
+      ]
+    }
+  }
+}

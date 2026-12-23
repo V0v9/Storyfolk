@@ -1,0 +1,12 @@
+{
+  "title": "Нічна варта",
+  "description": "Староста просить прогнати зомбі.",
+  "objectives": [
+    { "type": "kill", "target": "minecraft:zombie", "count": 5, "text": "Вбито зомбі" }
+  ],
+  "rewards": [
+    { "type": "give_item", "id": "minecraft:emerald", "amount": 8 },
+    { "type": "xp", "amount": 100 },
+    { "type": "reputation", "id": "village", "amount": 25 }
+  ]
+}

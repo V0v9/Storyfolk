@@ -1,0 +1,29 @@
+{
+  "start": "hello",
+  "entries": [
+    { "conditions": [ { "type": "quest", "id": "baker_order", "value": "ready" } ], "node": "delivery" }
+  ],
+  "nodes": {
+    "hello": {
+      "text": "Доброго дня, {player}! Купуєш чи хочеш підзаробити?",
+      "options": [
+        { "text": "Покажи товар.", "actions": [ { "type": "open_shop", "id": "market" } ] },
+        {
+          "text": "Є робота?",
+          "conditions": [ { "type": "quest", "id": "baker_order", "value": "none" } ],
+          "actions": [ { "type": "start_quest", "id": "baker_order" } ],
+          "next": "job"
+        },
+        { "text": "Іншим разом." }
+      ]
+    },
+    "job": { "text": "Принеси мені 16 пшениці, я заплачу.", "options": [ { "text": "Домовились." } ] },
+    "delivery": {
+      "text": "О, це пшениця для мене?",
+      "options": [
+        { "text": "Тримай.", "actions": [ { "type": "finish_quest", "id": "baker_order" } ] },
+        { "text": "Покажи товар.", "actions": [ { "type": "open_shop", "id": "market" } ] }
+      ]
+    }
+  }
+}

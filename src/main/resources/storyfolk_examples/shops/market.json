@@ -1,0 +1,14 @@
+{
+  "title": "Сільська крамниця",
+  "faction": "village",
+  "discountReputation": 25,
+  "discountPercent": 25,
+  "trades": [
+    { "item": "minecraft:bread", "count": 4, "priceItem": "minecraft:emerald", "price": 1 },
+    { "item": "minecraft:iron_sword", "count": 1, "priceItem": "minecraft:emerald", "price": 8, "dailyLimit": 1 },
+    {
+      "item": "minecraft:golden_apple", "count": 1, "priceItem": "minecraft:emerald", "price": 12, "dailyLimit": 2,
+      "conditions": [ { "type": "reputation", "id": "village", "amount": 25 } ]
+    }
+  ]
+}
