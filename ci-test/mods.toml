@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="storyfolk"
+version="0.0.0"
+displayName="StoryFolk"
+
+[[mods]]
+modId="frontline"
+version="0.0.0"
+displayName="Frontline Arms"
+
+[[mods]]
+modId="citest"
+version="0.0.0"
+displayName="CI test"

@@ -2,3 +2,5 @@ build/
 .gradle/
 run/
 run-server/
+build-ci/
+game.log

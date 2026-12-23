@@ -1,0 +1,15 @@
+version:3465
+onboardAccessibility:false
+narrator:0
+pauseOnLostFocus:false
+tutorialStep:none
+joinedFirstServer:true
+skipMultiplayerWarning:true
+guiScale:3
+renderDistance:6
+simulationDistance:6
+maxFps:30
+enableVsync:false
+graphicsMode:0
+soundCategory_master:0.0
+lang:uk_ua
