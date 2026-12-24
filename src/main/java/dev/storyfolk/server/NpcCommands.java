@@ -81,7 +81,7 @@ public final class NpcCommands {
         profile.work = null;
         profile.patrol.clear();
         profile.followPlayer = "";
-        NpcEntity.spawn(player.serverLevel(), player.blockPosition(), player.getYRot(), profile);
+        NpcEntity.spawn(player.serverLevel(), player.blockPosition(), player.getYRot() + 180.0F, profile);
         return 1;
     }
 

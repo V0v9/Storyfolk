@@ -92,6 +92,9 @@ public class NpcEntity extends PathfinderMob {
         NpcEntity npc = ModRegistry.NPC.get().create(level);
         if (npc == null) return null;
         npc.moveTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, yaw, 0.0F);
+        // без цього тіло й голова дивляться на південь, доки NPC сам не озирнеться
+        npc.setYHeadRot(yaw);
+        npc.setYBodyRot(yaw);
         profile.home = new int[] {pos.getX(), pos.getY(), pos.getZ()};
         npc.setProfile(profile);
         level.addFreshEntity(npc);
