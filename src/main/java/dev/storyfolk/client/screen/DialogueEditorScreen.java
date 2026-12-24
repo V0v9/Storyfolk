@@ -52,10 +52,10 @@ public class DialogueEditorScreen extends Screen {
             int index = i;
             int y = 88 + i * 26;
             Dialogue.Option option = i < node.options.size() ? node.options.get(i) : null;
-            box(left, y, 122, option == null ? "" : option.text, 80, v -> option(node, index).text = v);
-            box(left + 126, y, 50, option == null || option.next == null ? "" : option.next, 24,
+            box(left, y, 114, option == null ? "" : option.text, 80, v -> option(node, index).text = v);
+            box(left + 118, y, 46, option == null || option.next == null ? "" : option.next, 24,
                     v -> option(node, index).next = v.isBlank() ? null : v.strip());
-            box(left + 180, y, 130, option == null ? "" : action(option), 60,
+            box(left + 168, y, 142, option == null ? "" : action(option), 60,
                     v -> setAction(option(node, index), v));
         }
 

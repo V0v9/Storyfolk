@@ -38,6 +38,18 @@ public final class ClientHands {
             "awm", hold(-3, 3, -1.5F, new Vector3f(8, 5.6F, 12), new Vector3f(8, 7.2F, -4), 12.5F));
 
     private static final float MODEL_SCALE = 0.7F;
+    /** Частка перезарядки, коли магазина немає в зброї. */
+    static final float MAG_OUT = 0.18F;
+    static final float MAG_IN = 0.72F;
+
+    /** Де ліва рука бере магазин; для дробовика це вікно заряджання. */
+    private static final Map<String, Vector3f> MAGAZINES = Map.of(
+            "m4a1", new Vector3f(8, 3.5F, 5.5F),
+            "ak47", new Vector3f(8, 3.5F, 5),
+            "mp5", new Vector3f(8, 3.5F, 2.5F),
+            "m1911", new Vector3f(8, 3, 11.8F),
+            "m870", new Vector3f(8, 7.6F, 7),
+            "awm", new Vector3f(8, 5.6F, 5.5F));
 
     private ClientHands() {
     }
@@ -75,7 +87,8 @@ public final class ClientHands {
         float kick = ClientInput.kick(partial);
         float sprint = ClientInput.sprint(partial);
         float reload = ClientInput.reloadProgress(gun, partial);
-        float tilt = reload <= 0.0F ? 0.0F : Math.min(1.0F, 1.6F * (float) Math.sin(reload * Math.PI));
+        // швидко нахиляємо, тримаємо й повертаємо
+        float tilt = reload <= 0.0F ? 0.0F : Math.min(1.0F, Math.min(reload, 1.0F - reload) * 7.0F);
 
         PoseStack pose = event.getPoseStack();
         pose.pushPose();
@@ -83,15 +96,16 @@ public final class ClientHands {
         pose.translate(-(0.56F * side + hold.translation().x * side / 16.0F) * aim,
                 (0.52F - (hold.translation().y + MODEL_SCALE * (hold.sight() - 8)) / 16.0F) * aim,
                 -0.12F * aim);
-        pose.translate(0.0F, -0.6F * event.getEquipProgress() + 0.06F * tilt, kick * (0.09F - 0.04F * aim));
+        pose.translate(0.0F, -0.6F * event.getEquipProgress() + 0.05F * hip + 0.07F * tilt,
+                kick * (0.09F - 0.04F * aim));
         // повороти навколо самої зброї, а не навколо ока
         float px = 0.45F * side;
         float py = -0.45F;
         float pz = -0.75F;
         pose.translate(px * hip, py * hip, pz);
         pose.mulPose(Axis.YP.rotationDegrees((5.0F * hip + 40.0F * sprint) * side));
-        pose.mulPose(Axis.XP.rotationDegrees(kick * (4.0F - 2.5F * aim) - 14.0F * sprint + 8.0F * tilt));
-        pose.mulPose(Axis.ZP.rotationDegrees((18.0F * tilt + 8.0F * sprint) * side));
+        pose.mulPose(Axis.XP.rotationDegrees(kick * (4.0F - 2.5F * aim) - 14.0F * sprint + 12.0F * tilt));
+        pose.mulPose(Axis.ZP.rotationDegrees((28.0F * tilt + 8.0F * sprint) * side));
         pose.translate(-px * hip, -py * hip, -pz);
 
         MultiBufferSource buffer = event.getMultiBufferSource();
@@ -104,8 +118,8 @@ public final class ClientHands {
             Vector3f left = place(hold, hold.support(), side);
             // під час перезарядки ліва рука йде за магазином
             if (reload > 0.0F) {
-                float away = Math.max(0.0F, (float) Math.sin(Math.min(1.0F, reload * 1.35F) * Math.PI * 2.0F - 0.6F));
-                left.add(0.0F, -0.35F * away, 0.18F * away);
+                Vector3f magazine = place(hold, MAGAZINES.get(key.getPath()), side);
+                left = reloadHand(left, magazine, side, reload, key.getPath().equals("m870"));
             }
             arm(playerRenderer, pose, buffer, light, player, side < 0, left,
                     new Vector3f(-0.62F * side, -0.5F, 0.6F));
@@ -119,6 +133,27 @@ public final class ClientHands {
                 side < 0, pose, buffer, light);
         pose.popPose();
         event.setCanceled(true);
+    }
+
+    /** Шлях лівої руки: до магазина, вниз по новий, назад і на цівку. */
+    private static Vector3f reloadHand(Vector3f support, Vector3f magazine, float side, float t, boolean shells) {
+        Vector3f pouch = new Vector3f(magazine).add(-0.05F * side, -0.36F, 0.14F);
+        if (t < MAG_OUT) return mix(support, magazine, t / MAG_OUT);
+        if (shells) {
+            if (t > 0.9F) return mix(magazine, support, (t - 0.9F) / 0.1F);
+            // чотири рухи по набої
+            float wave = 0.5F - 0.5F * (float) Math.cos((t - MAG_OUT) / (0.9F - MAG_OUT) * Math.PI * 8.0D);
+            return mix(magazine, pouch, wave * 0.7F);
+        }
+        if (t < 0.38F) return mix(magazine, pouch, (t - MAG_OUT) / (0.38F - MAG_OUT));
+        if (t < 0.52F) return pouch;
+        if (t < MAG_IN) return mix(pouch, magazine, (t - 0.52F) / (MAG_IN - 0.52F));
+        if (t < 0.9F) return mix(magazine, support, (t - MAG_IN) / (0.9F - MAG_IN));
+        return support;
+    }
+
+    private static Vector3f mix(Vector3f from, Vector3f to, float t) {
+        return new Vector3f(from).lerp(to, Math.max(0.0F, Math.min(1.0F, t)));
     }
 
     /** Малює руку гравця так, щоб кисть була в точці hand, а передпліччя тягнулося в бік toShoulder. */

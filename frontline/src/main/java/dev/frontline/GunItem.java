@@ -114,7 +114,15 @@ public class GunItem extends Item {
         });
         Vec3 muzzle = shooter.getEyePosition().add(shooter.getLookAngle().scale(1.6D)).add(0.0D, -0.25D, 0.0D);
         boolean quiet = has(stack, "Suppressor");
-        if (!quiet) level.sendParticles(ParticleTypes.SMOKE, muzzle.x, muzzle.y, muzzle.z, 3, 0.03D, 0.03D, 0.03D, 0.01D);
+        if (!quiet) {
+            // дим лише для інших гравців: стрільцю він закриває приціл
+            for (ServerPlayer viewer : level.players()) {
+                if (viewer != shooter) {
+                    level.sendParticles(viewer, ParticleTypes.SMOKE, false, muzzle.x, muzzle.y, muzzle.z,
+                            2, 0.03D, 0.03D, 0.03D, 0.01D);
+                }
+            }
+        }
         play(shooter, quiet ? "shot_suppressed" : stats.sound(), 0.94F + shooter.getRandom().nextFloat() * 0.12F);
     }
 

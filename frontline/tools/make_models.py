@@ -51,6 +51,11 @@ def B(width, y0, y1, z0, z1, color, angle=None, dx=0):
     return box(8 - width / 2 + dx, 8 + width / 2 + dx, y0, y1, z0, z1, color, angle)
 
 
+def M(*args, **kwargs):
+    """Деталь магазина: її немає в моделі під час перезарядки."""
+    return dict(box_tag=True, **B(*args, **kwargs))
+
+
 def sights(front_z, rear_z, base_front, base_rear, top):
     """Відкритий приціл: тонка мушка спереду та дві стійки ззаду."""
     return [B(.3, base_front, top, front_z, front_z + .6, 'black'),
@@ -75,7 +80,7 @@ MODELS = {
         B(1.4, 8.45, 9.85, -12, -10.5, 'black'), B(.3, 9.9, 10.2, -11.7, -10.8, 'steel'),
         B(1.1, 7.7, 8.7, -7.5, -5.5, 'black'), B(.2, 9, 10, 6, 9, 'black', dx=1.0),
         B(1.8, 10.6, 11, 12.4, 13.6, 'gun'),
-        B(1.5, 3.2, 7.4, 4, 6.4, 'black', -22.5), B(1.7, 2.7, 3.4, 2.7, 5.1, 'gun', -22.5),
+        M(1.5, 3.2, 7.4, 4, 6.4, 'black', -22.5), M(1.7, 2.7, 3.4, 2.7, 5.1, 'gun', -22.5),
         B(1.5, 4.2, 8, 11, 12.8, 'black', 22.5),
         B(1.2, 8.4, 9.6, 13.5, 18, 'gun'), B(1.9, 6.6, 10, 16.5, 20.5, 'black'), B(1.9, 5.6, 6.6, 18.5, 20.5, 'black'),
         B(2.1, 5.6, 10, 20.5, 21.3, 'gun'),
@@ -86,7 +91,7 @@ MODELS = {
         B(2.3, 7.6, 9.4, -3.5, 3, 'wood'), B(1.6, 9.4, 10.4, -3.5, 3, 'darkwood'), B(2.5, 8.3, 8.7, -2, 1.5, 'darkwood'),
         B(.9, 8.6, 9.5, -9, -3.5, 'gun'), B(.8, 9.5, 10.1, -7.5, -3.5, 'black'), B(.7, 8.7, 9.4, -11.5, -9, 'black'),
         B(1.1, 8.55, 9.55, -12.6, -11.5, 'black'), B(1.1, 8.4, 10.5, -8.6, -7.6, 'black'), B(.3, 8, 8.3, -10, -3.5, 'steel'),
-        B(1.5, 5.7, 8, 4.4, 7.2, 'black'), B(1.5, 3.6, 5.9, 3.5, 6.3, 'black', 22.5), B(1.5, 2.2, 3.8, 2.4, 5.2, 'black', 45),
+        M(1.5, 5.7, 8, 4.4, 7.2, 'black'), M(1.5, 3.6, 5.9, 3.5, 6.3, 'black', 22.5), M(1.5, 2.2, 3.8, 2.4, 5.2, 'black', 45),
         B(1.5, 4.2, 8, 11, 12.8, 'darkwood', 22.5),
         B(1.6, 7.6, 9.8, 13.5, 16, 'wood'), B(1.8, 6.8, 9.6, 16, 21, 'wood'), B(1.8, 6, 7.2, 18, 21, 'darkwood'),
         B(2, 6, 9.6, 21, 21.6, 'black'),
@@ -96,7 +101,7 @@ MODELS = {
         B(2.4, 7.5, 9.4, -5, .5, 'gun'), B(2.6, 8, 8.4, -4, -.5, 'black'),
         B(.9, 8.7, 9.7, -8, -5, 'steel'), B(1.2, 8.55, 9.85, -9, -8, 'black'), B(.8, 9.7, 10.4, -7, 0, 'black'),
         B(.6, 10, 10.6, -4, -2.6, 'steel', dx=-1.1), B(.2, 9, 9.8, 5, 8, 'gun', dx=1.0),
-        B(1.3, 4.8, 8, 2.2, 4, 'black', -22.5), B(1.3, 2.8, 5, 1.1, 2.9, 'black', -45),
+        M(1.3, 4.8, 8, 2.2, 4, 'black', -22.5), M(1.3, 2.8, 5, 1.1, 2.9, 'black', -45),
         B(1.5, 4.2, 8, 9.2, 11, 'black', 22.5),
         B(.5, 9.2, 9.8, 13, 19, 'steel', dx=.6), B(.5, 9.2, 9.8, 13, 19, 'steel', dx=-.6), B(1.8, 6.5, 10.2, 19, 20.2, 'black'),
     ] + sights(-6.8, 10.6, 10.4, 10.8, 12.1) + trigger(7.4, 8),
@@ -106,7 +111,7 @@ MODELS = {
         B(.2, 9.6, 11, 11.5, 11.9, 'gun', dx=.92), B(.2, 9.6, 11, 9.5, 9.9, 'gun', dx=-.92),
         B(.2, 9.6, 11, 10.5, 10.9, 'gun', dx=-.92), B(.2, 9.6, 11, 11.5, 11.9, 'gun', dx=-.92),
         B(.5, 10, 11.4, 13, 13.8, 'black', 22.5),
-        B(1.7, 4, 8.6, 9.4, 12, 'darkwood', 22.5), B(1.9, 4.8, 7.6, 9.8, 11.6, 'wood', 22.5), B(1.9, 3.2, 4.2, 10.4, 13.2, 'black'),
+        B(1.7, 4, 8.6, 9.4, 12, 'darkwood', 22.5), B(1.9, 4.8, 7.6, 9.8, 11.6, 'wood', 22.5), M(1.9, 3.2, 4.2, 10.4, 13.2, 'black'),
     ] + sights(2.2, 12, 11.2, 11.2, 11.9) + trigger(7.6, 8.4),
     'm870': [
         B(1.9, 8, 10.4, 3, 12, 'gun'), B(.2, 8.8, 9.8, 5, 9, 'black', dx=1.0),
@@ -126,7 +131,7 @@ MODELS = {
         B(.9, 12.8, 13.6, 5.5, 7, 'gun'), B(.8, 11.4, 12.4, 5.5, 7, 'gun', dx=1.2),
         B(.8, 10, 11, 3, 4, 'gun'), B(.8, 10, 11, 9, 10, 'gun'),
         B(.5, 8.8, 9.4, 10, 11, 'steel', dx=1.4), B(.8, 8.2, 9, 9.8, 11.2, 'black', dx=2),
-        B(1.4, 5.6, 7.4, 4, 7, 'black'), B(1.6, 4.2, 8, 11, 12.8, 'olive', 22.5),
+        M(1.4, 5.6, 7.4, 4, 7, 'black'), B(1.6, 4.2, 8, 11, 12.8, 'olive', 22.5),
         B(1.8, 6.2, 9.8, 14, 17, 'olive'), B(2.2, 5.6, 9.6, 17, 22, 'olive'), B(1.6, 9.6, 10.4, 15, 20, 'black'),
         B(2.4, 5.6, 9.6, 22, 22.8, 'black'),
         B(.45, 3, 7.4, -5.5, -4.5, 'steel', 22.5, dx=-.9), B(.45, 3, 7.4, -5.5, -4.5, 'steel', 22.5, dx=.9),
@@ -186,6 +191,8 @@ def flash(name):
 
 
 def write(path, data):
+    if 'elements' in data:
+        data = dict(data, elements=[{k: v for k, v in e.items() if k != 'box_tag'} for e in data['elements']])
     full = os.path.join(ASSETS, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w') as file:
@@ -208,11 +215,18 @@ def main():
         end = max(-16, muzzle_z - 6)
         silencer = [B(1.8, muzzle_y - .9, muzzle_y + .9, end, max(end + 6, muzzle_z), 'black'),
                     B(2, muzzle_y - 1, muzzle_y + 1, end + 1, end + 1.6, 'gun')]
-        model(name, elements, transforms, [
-            {'predicate': {'frontline:firing': 1}, 'model': f'frontline:item/{name}_flash'},
-            # пізніший запис має пріоритет: із глушником спалаху не видно
-            {'predicate': {'frontline:suppressed': 1}, 'model': f'frontline:item/{name}_suppressed'},
-        ])
+        bare = [e for e in elements if 'box_tag' not in e]
+        # пізніший запис має пріоритет
+        overrides = [{'predicate': {'frontline:firing': 1}, 'model': f'frontline:item/{name}_flash'}]
+        if len(bare) < len(elements):
+            overrides.append({'predicate': {'frontline:nomag': 1}, 'model': f'frontline:item/{name}_nomag'})
+        overrides.append({'predicate': {'frontline:suppressed': 1}, 'model': f'frontline:item/{name}_suppressed'})
+        if len(bare) < len(elements):
+            overrides.append({'predicate': {'frontline:suppressed': 1, 'frontline:nomag': 1},
+                              'model': f'frontline:item/{name}_suppressed_nomag'})
+            model(name + '_nomag', bare, transforms)
+            model(name + '_suppressed_nomag', bare + silencer, transforms)
+        model(name, elements, transforms, overrides)
         model(name + '_flash', elements + flash(name), transforms)
         model(name + '_suppressed', elements + silencer, transforms)
     grenade = [B(3.6, 5, 10, 6.2, 9.8, 'olive'), B(4, 6.6, 7.4, 6, 10, 'olive'), B(2, 10, 11.4, 7, 9, 'gun'),

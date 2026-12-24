@@ -239,7 +239,8 @@ public final class CiClient {
         at(20, () -> Frontline.CHANNEL.sendToServer(Frontline.Command.RELOAD));
         at(14, () -> shot("reload_ak47_early"));
         at(12, () -> shot("reload_ak47_mid"));
-        at(40, () -> {
+        at(7, () -> shot("reload_ak47_insert"));
+        at(33, () -> {
             mc.options.keyUp.setDown(true);
             mc.options.keySprint.setDown(true);
         });

@@ -49,6 +49,13 @@ public final class ClientSetup {
                 .forEach(item -> {
                     ItemProperties.register(item, new ResourceLocation(Frontline.MODID, "suppressed"),
                             (stack, level, entity, seed) -> GunItem.has(stack, "Suppressor") ? 1.0F : 0.0F);
+                    ItemProperties.register(item, new ResourceLocation(Frontline.MODID, "nomag"),
+                            (stack, level, entity, seed) -> {
+                                if (entity == null || entity != Minecraft.getInstance().player
+                                        || entity.getMainHandItem() != stack) return 0.0F;
+                                float progress = ClientInput.reloadProgress((GunItem) stack.getItem(), 0.0F);
+                                return progress > ClientHands.MAG_OUT && progress < ClientHands.MAG_IN ? 1.0F : 0.0F;
+                            });
                     ItemProperties.register(item, new ResourceLocation(Frontline.MODID, "firing"),
                             (stack, level, entity, seed) -> ClientInput.flashTicks > 0 && entity != null
                                     && entity == Minecraft.getInstance().player
