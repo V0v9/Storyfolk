@@ -34,11 +34,16 @@ public class NpcInventoryScreen extends AbstractContainerScreen<NpcInventoryMenu
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        for (int i = 0; i < chances.length; i++) {
-            chances[i].setMessage(Component.literal(String.valueOf(menu.chance(i))));
-        }
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
+        // числа малюємо меншими, щоб "100" вміщалося в кнопку
+        for (int i = 0; i < chances.length; i++) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(chances[i].getX() + 9.0F, chances[i].getY() + 4.0F, 200.0F);
+            graphics.pose().scale(0.7F, 0.7F, 1.0F);
+            graphics.drawCenteredString(font, menu.chance(i) + "%", 0, 0, 0xFFFFFF);
+            graphics.pose().popPose();
+        }
         renderTooltip(graphics, mouseX, mouseY);
     }
 

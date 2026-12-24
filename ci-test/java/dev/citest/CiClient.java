@@ -450,6 +450,7 @@ public final class CiClient {
             });
         });
         at(10, () -> shot("npc_sitting"));
+        at(5, () -> cmd("gamerule doMobLoot true"));
         at(5, () -> server(player -> npc(player, "Looter").kill()));
         at(10, () -> server(player -> {
             int found = player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
@@ -457,7 +458,10 @@ public final class CiClient {
                     e -> e.getItem().is(net.minecraft.world.item.Items.DIAMOND)).size();
             check("drops_on_death", found > 0, found);
         }));
-        at(5, () -> cmd("kill @e[type=minecraft:item]"));
+        at(5, () -> {
+            cmd("gamerule doMobLoot false");
+            cmd("kill @e[type=minecraft:item]");
+        });
         at(5, () -> {
             mc.setScreen(null);
             Views.DialogueFile file = new Views.DialogueFile();
