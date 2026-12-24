@@ -96,16 +96,17 @@ public final class ClientHands {
         pose.translate(-(0.56F * side + hold.translation().x * side / 16.0F) * aim,
                 (0.52F - (hold.translation().y + MODEL_SCALE * (hold.sight() - 8)) / 16.0F) * aim,
                 -0.12F * aim);
-        pose.translate(0.0F, -0.6F * event.getEquipProgress() + 0.05F * hip + 0.07F * tilt,
+        // під час перезарядки піднімаємо зброю ближче до центру, щоб було видно магазин
+        pose.translate(-0.09F * tilt * side, -0.6F * event.getEquipProgress() + 0.05F * hip + 0.15F * tilt,
                 kick * (0.09F - 0.04F * aim));
         // повороти навколо самої зброї, а не навколо ока
         float px = 0.45F * side;
         float py = -0.45F;
         float pz = -0.75F;
         pose.translate(px * hip, py * hip, pz);
-        pose.mulPose(Axis.YP.rotationDegrees((5.0F * hip + 40.0F * sprint) * side));
-        pose.mulPose(Axis.XP.rotationDegrees(kick * (4.0F - 2.5F * aim) - 14.0F * sprint + 12.0F * tilt));
-        pose.mulPose(Axis.ZP.rotationDegrees((28.0F * tilt + 8.0F * sprint) * side));
+        pose.mulPose(Axis.YP.rotationDegrees((5.0F * hip + 6.0F * tilt + 40.0F * sprint) * side));
+        pose.mulPose(Axis.XP.rotationDegrees(kick * (4.0F - 2.5F * aim) - 14.0F * sprint + 14.0F * tilt));
+        pose.mulPose(Axis.ZP.rotationDegrees((8.0F * sprint - 28.0F * tilt) * side));
         pose.translate(-px * hip, -py * hip, -pz);
 
         MultiBufferSource buffer = event.getMultiBufferSource();
@@ -137,7 +138,7 @@ public final class ClientHands {
 
     /** Шлях лівої руки: до магазина, вниз по новий, назад і на цівку. */
     private static Vector3f reloadHand(Vector3f support, Vector3f magazine, float side, float t, boolean shells) {
-        Vector3f pouch = new Vector3f(magazine).add(-0.05F * side, -0.36F, 0.14F);
+        Vector3f pouch = new Vector3f(magazine).add(-0.14F * side, -0.24F, 0.1F);
         if (t < MAG_OUT) return mix(support, magazine, t / MAG_OUT);
         if (shells) {
             if (t > 0.9F) return mix(magazine, support, (t - 0.9F) / 0.1F);

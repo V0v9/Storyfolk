@@ -250,6 +250,12 @@ public final class CiClient {
             mc.options.keySprint.setDown(false);
             cmd("tp @p 0.5 -60 0.5 0 0");
         });
+        // заряджання дробовика по набоях
+        at(5, () -> hold("frontline:m870{Ammo:0}"));
+        at(20, () -> Frontline.CHANNEL.sendToServer(Frontline.Command.RELOAD));
+        at(24, () -> shot("reload_m870"));
+        at(50, () -> {
+        });
         // обвіси та режим вогню
         at(5, () -> {
             hold("frontline:m4a1{Ammo:30}");
