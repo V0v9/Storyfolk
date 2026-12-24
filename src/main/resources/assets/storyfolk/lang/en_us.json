@@ -60,7 +60,7 @@
   "storyfolk.template.failed": "Could not process template %s",
   "storyfolk.reset": "Progress of %s reset",
   "storyfolk.editor.scale": "Size",
-  "storyfolk.editor.respawn": "Resp.s",
+  "storyfolk.editor.respawn": "Respawn, s",
   "storyfolk.editor.dialogue_edit": "Edit dialogue",
   "storyfolk.dialogue.editor": "Dialogue editor",
   "storyfolk.dialogue.node": "Node: %s",

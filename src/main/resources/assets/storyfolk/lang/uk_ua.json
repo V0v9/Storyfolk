@@ -60,7 +60,7 @@
   "storyfolk.template.failed": "Не вдалося обробити шаблон %s",
   "storyfolk.reset": "Прогрес гравця %s скинуто",
   "storyfolk.editor.scale": "Розмір",
-  "storyfolk.editor.respawn": "Відр.с",
+  "storyfolk.editor.respawn": "Відродж., с",
   "storyfolk.editor.dialogue_edit": "Редагувати діалог",
   "storyfolk.dialogue.editor": "Редактор діалогу",
   "storyfolk.dialogue.node": "Репліка: %s",

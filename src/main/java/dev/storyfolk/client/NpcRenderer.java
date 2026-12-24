@@ -53,7 +53,8 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
 
     @Override
     protected void scale(NpcEntity npc, PoseStack pose, float partialTicks) {
-        float scale = npc.getScale();
+        // 0.9375 - так само масштабується модель гравця
+        float scale = npc.getScale() * 0.9375F;
         pose.scale(scale, scale, scale);
     }
 
@@ -67,8 +68,9 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
     protected void renderNameTag(NpcEntity npc, Component name, PoseStack pose,
                                  MultiBufferSource buffer, int light) {
         pose.pushPose();
+        pose.translate(0.0D, 0.08D * npc.getScale(), 0.0D);
         if (!npc.title().isEmpty()) {
-            super.renderNameTag(npc, Component.literal(npc.title()).withStyle(ChatFormatting.GRAY),
+            super.renderNameTag(npc, Component.literal(npc.title()).withStyle(ChatFormatting.AQUA),
                     pose, buffer, light);
             pose.translate(0.0D, 0.27D, 0.0D);
         }

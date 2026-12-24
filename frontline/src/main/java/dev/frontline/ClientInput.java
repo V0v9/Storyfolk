@@ -1,15 +1,11 @@
 package dev.frontline;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.event.TickEvent;
@@ -25,6 +21,9 @@ public final class ClientInput {
     private static float kick;
     private static float previousKick;
     private static int reload;
+    private static float sprint;
+    private static float previousSprint;
+    static int flashTicks;
     static int hitTicks;
     static boolean headshot;
 
@@ -46,6 +45,19 @@ public final class ClientInput {
         LocalPlayer player = minecraft.player;
         if (player == null) return null;
         return player.getMainHandItem().getItem() instanceof GunItem gun ? gun : null;
+    }
+
+    static float kick(float partialTick) {
+        return previousKick + (kick - previousKick) * partialTick;
+    }
+
+    static float sprint(float partialTick) {
+        return previousSprint + (sprint - previousSprint) * partialTick;
+    }
+
+    /** 0, якщо не перезаряджаємо, інакше частка пройденого часу. */
+    static float reloadProgress(GunItem gun, float partialTick) {
+        return reload == 0 ? 0.0F : Math.min(1.0F, (reload + partialTick) / gun.stats.reloadTicks());
     }
 
     static boolean scoped(float partialTick) {
@@ -78,6 +90,10 @@ public final class ClientInput {
         aim = Math.max(0.0F, Math.min(1.0F, aim + (aiming ? 0.25F : -0.25F)));
         previousKick = kick;
         kick *= 0.6F;
+        if (flashTicks > 0) flashTicks--;
+        previousSprint = sprint;
+        boolean running = gun != null && minecraft.player.isSprinting() && !reloading;
+        sprint = Math.max(0.0F, Math.min(1.0F, sprint + (running ? 0.2F : -0.25F)));
         send(ClientSetup.RELOAD, gun, Frontline.Command.RELOAD);
         send(ClientSetup.MODE, gun, Frontline.Command.MODE);
         send(ClientSetup.ATTACH, gun, Frontline.Command.ATTACH);
@@ -92,6 +108,7 @@ public final class ClientInput {
                 player.setXRot(player.getXRot() - recoil);
                 player.setYRot(player.getYRot() + (player.getRandom().nextFloat() - 0.5F) * recoil);
                 kick = Math.min(1.5F, kick + 0.5F + recoil * 0.15F);
+                if (!GunItem.has(stack, "Suppressor")) flashTicks = 2;
             }
         }
         wasDown = down;
@@ -109,32 +126,6 @@ public final class ClientInput {
         if (gun == null) return;
         float progress = aim((float) event.getPartialTick());
         event.setFOV(event.getFOV() * (1.0F - (1.0F - gun.stats.zoom()) * progress));
-    }
-
-    /** Приціл по центру, віддача та нахил під час перезарядки. */
-    @SubscribeEvent
-    public static void hand(RenderHandEvent event) {
-        GunItem gun = held(Minecraft.getInstance());
-        if (gun == null) return;
-        if (scoped(event.getPartialTick())) {
-            event.setCanceled(true);
-            return;
-        }
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
-        float progress = aim(event.getPartialTick());
-        float push = previousKick + (kick - previousKick) * event.getPartialTick();
-        PoseStack pose = event.getPoseStack();
-        float side = Minecraft.getInstance().player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
-        pose.translate(-0.56F * progress * side, gun.stats.aimHeight() * progress, 0.0F);
-        pose.translate(0.0F, 0.0F, push * 0.12F);
-        float tilt = 0.0F;
-        if (reload > 0) {
-            float t = Math.min(1.0F, (reload + event.getPartialTick()) / gun.stats.reloadTicks());
-            tilt = (float) Math.sin(t * Math.PI);
-        }
-        pose.translate(0.0F, -0.15F * tilt, 0.0F);
-        pose.mulPose(Axis.XP.rotationDegrees(push * 5.0F * (1.0F - progress * 0.6F) - 25.0F * tilt));
-        pose.mulPose(Axis.ZP.rotationDegrees(30.0F * tilt * side));
     }
 
     @SubscribeEvent

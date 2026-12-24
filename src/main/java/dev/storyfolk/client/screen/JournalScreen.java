@@ -53,7 +53,7 @@ public class JournalScreen extends Screen {
         renderBackground(graphics);
         int panelWidth = Math.min(300, width - 20);
         int left = (width - panelWidth) / 2;
-        graphics.fill(left, 20, left + panelWidth, height - 10, 0xD0101010);
+        graphics.fill(left, 20, left + panelWidth, height - 10, 0xF4101010);
         graphics.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF);
         List<Line> lines = lines(panelWidth - 16);
         int visible = Math.max(1, (height - 42) / 10);

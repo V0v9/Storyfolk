@@ -46,8 +46,14 @@ public final class ClientSetup {
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ForgeRegistries.ITEMS.getValues().stream()
                 .filter(item -> item instanceof GunItem)
-                .forEach(item -> ItemProperties.register(item, new ResourceLocation(Frontline.MODID, "suppressed"),
-                        (stack, level, entity, seed) -> GunItem.has(stack, "Suppressor") ? 1.0F : 0.0F)));
+                .forEach(item -> {
+                    ItemProperties.register(item, new ResourceLocation(Frontline.MODID, "suppressed"),
+                            (stack, level, entity, seed) -> GunItem.has(stack, "Suppressor") ? 1.0F : 0.0F);
+                    ItemProperties.register(item, new ResourceLocation(Frontline.MODID, "firing"),
+                            (stack, level, entity, seed) -> ClientInput.flashTicks > 0 && entity != null
+                                    && entity == Minecraft.getInstance().player
+                                    && entity.getMainHandItem() == stack ? 1.0F : 0.0F);
+                }));
     }
 
     @SubscribeEvent

@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.frontline.Frontline;
 import dev.frontline.GunItem;
 import dev.storyfolk.client.screen.JournalScreen;
+import dev.storyfolk.core.Dialogue;
 import dev.storyfolk.core.NpcProfile;
 import dev.storyfolk.core.Views;
 import dev.storyfolk.entity.NpcEntity;
@@ -230,6 +231,41 @@ public final class CiClient {
             at(10, () -> {
             });
         }
+        // біг і приціл зі зброєю, перезарядка посередині
+        at(2, () -> {
+            hold("frontline:ak47{Ammo:0}");
+            cmd("tp @p 0.5 -60 0.5 0 0");
+        });
+        at(20, () -> Frontline.CHANNEL.sendToServer(Frontline.Command.RELOAD));
+        at(14, () -> shot("reload_ak47_early"));
+        at(12, () -> shot("reload_ak47_mid"));
+        at(40, () -> {
+            mc.options.keyUp.setDown(true);
+            mc.options.keySprint.setDown(true);
+        });
+        at(14, () -> shot("sprint_ak47"));
+        at(1, () -> {
+            mc.options.keyUp.setDown(false);
+            mc.options.keySprint.setDown(false);
+            cmd("tp @p 0.5 -60 0.5 0 0");
+        });
+        // обвіси та режим вогню
+        at(5, () -> {
+            hold("frontline:m4a1{Ammo:30}");
+            cmd("item replace entity @p weapon.offhand with frontline:suppressor");
+        });
+        at(10, () -> {
+            Frontline.CHANNEL.sendToServer(Frontline.Command.ATTACH);
+            Frontline.CHANNEL.sendToServer(Frontline.Command.MODE);
+        });
+        at(20, () -> {
+            shot("suppressed_semi_m4");
+            server(player -> {
+                ItemStack held = player.getMainHandItem();
+                check("attach_and_mode", GunItem.has(held, "Suppressor") && GunItem.has(held, "Semi")
+                        && player.getOffhandItem().isEmpty(), held.getTag());
+            });
+        });
         at(2, () -> hold("frontline:m4a1{Ammo:30,Suppressor:1b}"));
         at(5, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
         at(30, () -> shot("third_front_m4"));
@@ -254,7 +290,7 @@ public final class CiClient {
             cmd("tp @p 0.5 -60 0.5 0 3");
         });
         at(30, () -> mc.options.keyAttack.setDown(true));
-        at(6, () -> shot("firing_m4"));
+        at(5, () -> shot("firing_m4"));
         at(10, () -> mc.options.keyAttack.setDown(false));
         at(10, () -> server(player -> {
             float health = zombieHealth(player, "shot");
@@ -391,12 +427,115 @@ public final class CiClient {
             server(player -> StoryService.interact(player, npc(player, "Trader")));
         });
         at(30, () -> shot("screen_shop"));
+        at(5, () -> cmd("give @p minecraft:emerald 5"));
+        at(10, () -> {
+            Views.Pick pick = new Views.Pick();
+            pick.index = 0;
+            Network.toServer("buy", pick);
+        });
+        at(20, () -> server(player -> {
+            int bread = player.getInventory().countItem(net.minecraft.world.item.Items.BREAD);
+            int money = player.getInventory().countItem(net.minecraft.world.item.Items.EMERALD);
+            check("shop_buy", bread == 4 && money == 4, bread + " bread, " + money + " emeralds");
+        }));
         at(5, () -> {
             if (mc.screen != null) mc.screen.onClose();
+            cmd("clear @p");
         });
+        // збереження діалогу з редактора та шаблони
+        at(5, () -> {
+            Views.DialogueFile file = new Views.DialogueFile();
+            file.id = "citest";
+            file.dialogue = new Dialogue();
+            Dialogue.Node node = new Dialogue.Node();
+            node.text = "test";
+            file.dialogue.nodes.put("start", node);
+            Network.toServer("dlg_save", file);
+        });
+        at(20, () -> server(player -> check("dialogue_save",
+                ContentManager.dialogues().containsKey("citest") && ContentManager.reload().isEmpty()
+                        && ContentManager.dialogues().containsKey("citest"), ContentManager.dialogues().keySet())));
+        at(5, () -> {
+            cmd("tp @p 0.5 -60 2.5 0 5");
+            cmd("storyfolk template save citest_tpl");
+        });
+        at(10, () -> cmd("storyfolk template spawn citest_tpl"));
+        at(10, () -> server(player -> check("template", ContentManager.templates().contains("citest_tpl")
+                && npcs(player, "Elder").size() + npcs(player, "Trader").size() >= 3,
+                ContentManager.templates())));
     }
 
     private static void behaviours(Minecraft mc) {
+        // вигляд NPC зі зброєю зблизька, збоку
+        at(5, () -> {
+            clearMobs();
+            cmd("tp @p 2.5 -60 4.5 90 8");
+        });
+        at(10, () -> server(player -> {
+            spawnNpc(player, 0, 4, "Rifleman", p -> p.title = "M4A1", "frontline:m4a1");
+            spawnNpc(player, -1, 6, "Pistoleer", p -> p.title = "M1911", "frontline:m1911");
+            spawnNpc(player, -1, 2, "Sniper", p -> p.title = "AWM", "frontline:awm");
+            npcs(player, "Rifleman").forEach(n -> n.setYRot(0.0F));
+        }));
+        at(40, () -> shot("npc_guns_side"));
+        // патруль
+        at(5, () -> {
+            clearMobs();
+            cmd("tp @p 0.5 -60 -6.5 0 10");
+        });
+        at(10, () -> server(player -> {
+            spawnNpc(player, 0, 0, "Patrol", p -> {
+                p.behavior = "PATROL";
+                p.patrol.add(new int[] {8, -60, 0});
+                p.patrol.add(new int[] {0, -60, 0});
+            }, null);
+        }));
+        at(80, () -> server(player -> check("patrol", npc(player, "Patrol").getX() > 3.0D,
+                npc(player, "Patrol").position())));
+        // війна фракцій і охорона гравця
+        at(5, () -> {
+            clearMobs();
+            cmd("tp @p 0.5 -60 0.5 0 5");
+        });
+        at(10, () -> server(player -> {
+            var bandits = new dev.storyfolk.core.Faction();
+            bandits.enemies.add("village");
+            ContentManager.factions().put("bandits", bandits);
+            spawnNpc(player, -3, 8, "Bandit", p -> {
+                p.faction = "bandits";
+                p.invulnerable = false;
+                p.health = 40;
+            }, null);
+            spawnNpc(player, 3, 8, "Villager", p -> {
+                p.faction = "village";
+                p.invulnerable = false;
+                p.health = 40;
+            }, null);
+        }));
+        at(100, () -> server(player -> check("faction_war",
+                npcs(player, "Villager").isEmpty() || npc(player, "Villager").getHealth() < 40.0F,
+                npcs(player, "Villager").isEmpty() ? "dead" : npc(player, "Villager").getHealth())));
+        at(5, () -> {
+            clearMobs();
+            cmd("gamemode survival @p");
+        });
+        at(10, () -> {
+            server(player -> spawnNpc(player, 2, 0, "Bodyguard", p -> {
+                p.behavior = "FOLLOW";
+                p.followPlayer = player.getUUID().toString();
+            }, "minecraft:iron_sword"));
+            zombie("threat", 0.5, 4.5);
+        });
+        at(20, () -> cmd("damage @p 1 minecraft:mob_attack by @e[type=minecraft:zombie,tag=threat,limit=1]"));
+        at(100, () -> server(player -> {
+            float health = zombieHealth(player, "threat");
+            check("bodyguard", health < 20.0F, "zombie health " + health);
+        }));
+        at(5, () -> {
+            clearMobs();
+            cmd("gamemode creative @p");
+        });
+
         // відродження
         at(5, () -> {
             clearMobs();

@@ -72,6 +72,7 @@ public class ShopScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
+        graphics.fill(left - 8, top - 4, left + 308, top + 192, 0xF0151515);
         graphics.drawCenteredString(font, title, width / 2, top + 4, 0xFFD700);
         ItemStack hovered = ItemStack.EMPTY;
         for (int row = 0; row < PER_PAGE; row++) {
@@ -79,19 +80,20 @@ public class ShopScreen extends Screen {
             if (i >= store.offers.size()) break;
             Views.Offer offer = store.offers.get(i);
             int y = top + 20 + row * 24;
+            graphics.fill(left - 3, y - 3, left + 303, y + 19, 0x30FFFFFF);
             ItemStack goods = stack(offer.item, offer.count);
             ItemStack price = stack(offer.priceItem, offer.price);
             graphics.renderItem(goods, left, y);
-            graphics.renderItemDecorations(font, goods, left, y);
-            graphics.drawString(font, goods.getHoverName(), left + 22, y + 4, 0xFFFFFF);
-            graphics.renderItem(price, left + 176, y);
-            graphics.renderItemDecorations(font, price, left + 176, y);
+            graphics.drawString(font, offer.count + " x " + goods.getHoverName().getString(),
+                    left + 22, y + 4, 0xFFFFFF);
+            graphics.drawString(font, offer.price + " x", left + 176, y + 4, 0x55FF55);
+            graphics.renderItem(price, left + 196, y);
             if (offer.left >= 0) {
-                graphics.drawString(font, "x" + offer.left, left + 200, y + 4, 0x909090);
+                graphics.drawString(font, "(" + offer.left + ")", left + 216, y + 4, 0x909090);
             }
             if (mouseY >= y && mouseY < y + 16) {
                 if (mouseX >= left && mouseX < left + 16) hovered = goods;
-                if (mouseX >= left + 176 && mouseX < left + 192) hovered = price;
+                if (mouseX >= left + 196 && mouseX < left + 212) hovered = price;
             }
         }
         super.render(graphics, mouseX, mouseY, partialTick);

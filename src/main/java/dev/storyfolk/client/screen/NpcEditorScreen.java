@@ -17,7 +17,8 @@ import java.util.function.DoubleConsumer;
 import java.util.function.Supplier;
 
 public class NpcEditorScreen extends Screen {
-    private static final String[] LABELS = {"name", "title", "skin", "health", "damage", "speed", "radius", "barks"};
+    private static final String[] LABELS = {"name", "title", "skin", "health", "damage", "speed", "radius",
+            "scale", "respawn", "barks"};
 
     private final Views.Editor data;
     private final NpcProfile profile;
@@ -39,41 +40,42 @@ public class NpcEditorScreen extends Screen {
         boxes.clear();
         confirmDelete = false;
 
-        box(0, 78, profile.name, 48, v -> profile.name = v);
-        box(1, 78, profile.title, 48, v -> profile.title = v);
-        box(2, 78, profile.skin, 128, v -> profile.skin = v);
+        // ліва колонка: поля
+        box(0, profile.name, 48, v -> profile.name = v);
+        box(1, profile.title, 48, v -> profile.title = v);
+        box(2, profile.skin, 128, v -> profile.skin = v);
         number(3, profile.health, v -> profile.health = v);
         number(4, profile.damage, v -> profile.damage = v);
         number(5, profile.speed, v -> profile.speed = v);
         number(6, profile.wanderRadius, v -> profile.wanderRadius = (int) v);
-        box(7, 238, profile.barks, 600, v -> profile.barks = v);
+        number(7, profile.scale, v -> profile.scale = v);
+        number(8, profile.respawnSeconds, v -> profile.respawnSeconds = (int) v);
+        box(9, profile.barks, 600, v -> profile.barks = v);
 
+        // права колонка: перемикачі
         cycle(0, "behavior", NpcProfile.BEHAVIORS, () -> profile.behavior, v -> profile.behavior = v);
         cycle(1, "dialogue", withNone(data.dialogues), () -> profile.dialogue, v -> profile.dialogue = v);
-        cycle(2, "shop", withNone(data.shops), () -> profile.shop, v -> profile.shop = v);
-        cycle(3, "faction", withNone(data.factions), () -> profile.faction, v -> profile.faction = v);
-        toggle(left + 156, row(4), 154, "invulnerable",
+        button(left + 156, row(2), 154, Component.translatable("storyfolk.editor.dialogue_edit"), b -> editDialogue());
+        cycle(3, "shop", withNone(data.shops), () -> profile.shop, v -> profile.shop = v);
+        cycle(4, "faction", withNone(data.factions), () -> profile.faction, v -> profile.faction = v);
+        toggle(left + 156, row(5), 154, "invulnerable",
                 () -> profile.invulnerable, () -> profile.invulnerable = !profile.invulnerable);
-        toggle(left + 156, row(5), 154, "monsters",
+        toggle(left + 156, row(6), 154, "monsters",
                 () -> profile.fightsMonsters, () -> profile.fightsMonsters = !profile.fightsMonsters);
-        toggle(left + 156, row(6), 154, "retaliates",
+        toggle(left + 156, row(7), 154, "retaliates",
                 () -> profile.retaliates, () -> profile.retaliates = !profile.retaliates);
+        toggle(left + 156, row(8), 154, "slim", () -> profile.slim, () -> profile.slim = !profile.slim);
 
-        small(0, "scale", profile.scale, v -> profile.scale = v);
-        small(1, "respawn", profile.respawnSeconds, v -> profile.respawnSeconds = (int) v);
-        toggle(left, row(8), 90, "slim", () -> profile.slim, () -> profile.slim = !profile.slim);
-        button(left + 93, row(8), 124, Component.translatable("storyfolk.editor.equipment"),
+        button(left, row(10), 154, Component.translatable("storyfolk.editor.equipment"),
                 b -> send(true, false, false));
-        button(left + 220, row(8), 90, Component.translatable("storyfolk.editor.clear_patrol"),
+        button(left + 156, row(10), 154, Component.translatable("storyfolk.editor.clear_patrol"),
                 b -> send(false, false, true));
 
-        button(left, row(10), 310, Component.translatable("storyfolk.editor.dialogue_edit"), b -> editDialogue());
-
-        button(left, row(9), 154, Component.translatable("storyfolk.editor.save"), b -> {
+        button(left, row(11), 154, Component.translatable("storyfolk.editor.save"), b -> {
             send(false, false, false);
             onClose();
         });
-        button(left + 156, row(9), 76, Component.translatable("storyfolk.editor.delete"), b -> {
+        button(left + 156, row(11), 76, Component.translatable("storyfolk.editor.delete"), b -> {
             if (!confirmDelete) {
                 confirmDelete = true;
                 b.setMessage(Component.translatable("storyfolk.editor.confirm"));
@@ -82,26 +84,7 @@ public class NpcEditorScreen extends Screen {
                 onClose();
             }
         });
-        button(left + 234, row(9), 76, Component.translatable("gui.cancel"), b -> onClose());
-    }
-
-    /** Два короткі поля поряд з "Радіус" не вміщуються, тому вони вузькі під кнопками. */
-    private void small(int column, String key, double value, DoubleConsumer setter) {
-        int x = left + 156 + column * 78;
-        String text = value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
-        EditBox box = new EditBox(font, x + 46, row(11), 28, 16,
-                Component.translatable("storyfolk.editor." + key));
-        box.setMaxLength(5);
-        box.setValue(text);
-        box.setResponder(typed -> {
-            try {
-                setter.accept(Double.parseDouble(typed.replace(',', '.')));
-            } catch (NumberFormatException ignored) {
-                // чекаємо, доки гравець допише число
-            }
-        });
-        boxes.add(box);
-        addRenderableWidget(box);
+        button(left + 234, row(11), 76, Component.translatable("gui.cancel"), b -> onClose());
     }
 
     private void editDialogue() {
@@ -113,14 +96,16 @@ public class NpcEditorScreen extends Screen {
     }
 
     private int row(int index) {
-        return top + 14 + index * 19;
+        return top + 15 + index * 18;
     }
 
-    private void box(int row, int boxWidth, String value, int max, Consumer<String> setter) {
-        EditBox box = new EditBox(font, left + 72, row(row) + 1, boxWidth, 16,
+    private void box(int row, String value, int max, Consumer<String> setter) {
+        int boxWidth = row == 9 ? 238 : 78;
+        EditBox box = new EditBox(font, left + 72, row(row) + 1, boxWidth, 15,
                 Component.translatable("storyfolk.editor." + LABELS[row]));
         box.setMaxLength(max);
         box.setValue(value);
+        box.moveCursorToStart();
         box.setResponder(setter);
         boxes.add(box);
         addRenderableWidget(box);
@@ -128,7 +113,7 @@ public class NpcEditorScreen extends Screen {
 
     private void number(int row, double value, DoubleConsumer setter) {
         String text = value == Math.rint(value) ? String.valueOf((long) value) : String.valueOf(value);
-        box(row, 78, text, 8, typed -> {
+        box(row, text, 8, typed -> {
             try {
                 setter.accept(Double.parseDouble(typed.replace(',', '.')));
             } catch (NumberFormatException ignored) {
@@ -138,7 +123,7 @@ public class NpcEditorScreen extends Screen {
     }
 
     private void button(int x, int y, int buttonWidth, Component text, Button.OnPress action) {
-        addRenderableWidget(Button.builder(text, action).bounds(x, y, buttonWidth, 18).build());
+        addRenderableWidget(Button.builder(text, action).bounds(x, y, buttonWidth, 17).build());
     }
 
     private static List<String> withNone(List<String> values) {
@@ -192,13 +177,12 @@ public class NpcEditorScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
-        graphics.drawCenteredString(font, title, width / 2, top + 4, 0xFFFFFF);
+        graphics.fill(left - 6, top, left + 316, row(12) + 2, 0xF0151515);
+        graphics.drawCenteredString(font, title, width / 2, top + 4, 0xFFD700);
         for (int i = 0; i < LABELS.length; i++) {
             graphics.drawString(font, Component.translatable("storyfolk.editor." + LABELS[i]),
-                    left, row(i) + 6, 0xC0C0C0);
+                    left, row(i) + 5, 0xC0C0C0);
         }
-        graphics.drawString(font, Component.translatable("storyfolk.editor.scale"), left + 156, row(11) + 5, 0xC0C0C0);
-        graphics.drawString(font, Component.translatable("storyfolk.editor.respawn"), left + 234, row(11) + 5, 0xC0C0C0);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 

@@ -16,6 +16,7 @@ import java.util.UUID;
 /** Скін: нік гравця або шлях до текстури з ресурспаку (namespace:path.png). */
 public final class SkinResolver {
     private static final ResourceLocation DEFAULT = new ResourceLocation("textures/entity/player/wide/steve.png");
+    private static final String[] RANDOM = {"steve", "alex", "ari", "efe", "kai", "makena", "noor", "sunny", "zuri"};
     private static final Map<String, ResourceLocation> CACHE = new HashMap<>();
 
     private SkinResolver() {
@@ -28,6 +29,12 @@ public final class SkinResolver {
             return path == null ? DEFAULT : path;
         }
         String texture = npc.skinTexture();
+        if (skin.isEmpty()) {
+            // без заданого скіна кожен NPC виглядає по-своєму
+            String look = RANDOM[Math.floorMod(npc.getUUID().hashCode(), RANDOM.length)];
+            String arms = npc.slim() ? "slim" : "wide";
+            return new ResourceLocation("textures/entity/player/" + arms + "/" + look + ".png");
+        }
         if (texture.isEmpty()) return DEFAULT;
         return CACHE.computeIfAbsent(texture, SkinResolver::download);
     }

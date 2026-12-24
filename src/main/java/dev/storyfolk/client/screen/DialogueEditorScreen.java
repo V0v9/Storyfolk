@@ -52,10 +52,10 @@ public class DialogueEditorScreen extends Screen {
             int index = i;
             int y = 88 + i * 26;
             Dialogue.Option option = i < node.options.size() ? node.options.get(i) : null;
-            box(left, y, 150, option == null ? "" : option.text, 80, v -> option(node, index).text = v);
-            box(left + 154, y, 60, option == null || option.next == null ? "" : option.next, 24,
+            box(left, y, 122, option == null ? "" : option.text, 80, v -> option(node, index).text = v);
+            box(left + 126, y, 50, option == null || option.next == null ? "" : option.next, 24,
                     v -> option(node, index).next = v.isBlank() ? null : v.strip());
-            box(left + 218, y, 92, option == null ? "" : action(option), 60,
+            box(left + 180, y, 130, option == null ? "" : action(option), 60,
                     v -> setAction(option(node, index), v));
         }
 
@@ -117,6 +117,7 @@ public class DialogueEditorScreen extends Screen {
         EditBox box = new EditBox(font, x, y, boxWidth, 18, Component.empty());
         box.setMaxLength(Math.max(max, value.length()));
         box.setValue(value);
+        box.moveCursorToStart();
         box.setResponder(setter);
         boxes.add(box);
         addRenderableWidget(box);
@@ -135,6 +136,7 @@ public class DialogueEditorScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         int left = width / 2 - 155;
+        graphics.fill(left - 6, 1, left + 316, 234, 0xF0151515);
         graphics.drawCenteredString(font, Component.translatable("storyfolk.dialogue.editor").append(": " + file.id),
                 width / 2, 5, 0xFFFFFF);
         graphics.drawString(font, Component.translatable("storyfolk.dialogue.text"), left, 41, 0xC0C0C0);
