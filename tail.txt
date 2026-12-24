@@ -1,3 +1,5 @@
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.3.0.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.3.0.jar:?] {}
 	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.3.0.jar:?] {}
 	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
 	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
@@ -7,188 +9,186 @@
 	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
 	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
 	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
-[14:44:48] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
-[14:44:48] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
-[14:44:48] [Realms Notification Availability checker #1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
-[14:44:52] [Render thread/INFO] [de.ci.CiClient/]: CITEST creating world
-[14:44:54] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
-[14:44:54] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
-[14:44:55] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
-[14:44:55] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./saves/citest/serverconfig/forge-server.toml is not correct. Correcting
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
-[14:44:55] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
-[14:44:56] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
-[14:44:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 0%
-[14:44:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 0%
-[14:44:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 0%
-[14:44:57] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 14%
-[14:44:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 57%
-[14:44:58] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 93%
-[14:44:59] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
-[14:44:59] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 2579 ms
-[14:44:59] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
-[14:44:59] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0
-[14:44:59] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
-[14:45:00] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
-[14:45:00] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:791d949d] logged in with entity id 1 at (-9.5, -60.0, -6.5)
-[14:45:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev приєднався до гри
-[14:45:01] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
-[14:45:06] [Render thread/INFO] [de.ci.CiClient/]: CITEST world ready
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «sendCommandFeedback» тепер установлено на: false]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «doDaylightCycle» тепер установлено на: false]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «doMobSpawning» тепер установлено на: false]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «doMobLoot» тепер установлено на: false]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено час 6000]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено сонячну погоду]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 70 сутностей]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:45:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Змінено блок на 0, -59, 12]
-[14:45:08] [Render thread/INFO] [de.ci.CiClient/]: CITEST PASS content_loads [[]]
-[14:45:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
-[14:45:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AK-47]]
-[14:45:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [MP5]]
-[14:45:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M1911]]
-[14:45:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M870]]
-[14:45:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AWM]]
-[14:45:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AK-47]]
-[14:45:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:45:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:45:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M870]]
-[14:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
-[14:45:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Глушник]]
-[14:45:44] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS attach_and_mode [{Ammo:30,Semi:1b,Suppressor:1b}]
-[14:45:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AK-47]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [MP5]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M1911]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M870]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AWM]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Осколкова граната]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Глушник]]
-[14:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Рукоятка]]
-[14:45:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видалено 9 предметів у гравця Dev]
-[14:45:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
-[14:45:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
-[14:45:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:45:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev отримав досягнення [Мисливець на монстрів]
-[14:45:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev отримав досягнення [Мисливець на монстрів]
-[14:45:52] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
-[14:45:53] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS player_gun_damages [zombie health 0.0]
-[14:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
-[14:45:58] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS reload [30]
-[14:45:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 76 сутностей]
-[14:45:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
-[14:45:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Осколкова граната]]
-[14:45:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:46:05] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS grenade_damages [zombie health 0.0]
-[14:46:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 112 сутностей]
-[14:46:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видалено 4 предметів у гравця Dev]
-[14:46:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:46:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на -6.500000, -60.000000, 3.500000]
-[14:46:10] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Guard'/542, l='ServerLevel[citest]', x=-2.50, y=-60.00, z=5.50] died: Guard був убитий
-[14:46:10] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Archer'/543, l='ServerLevel[citest]', x=-0.50, y=-60.00, z=5.50] died: Archer був убитий
-[14:46:10] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Elder'/544, l='ServerLevel[citest]', x=1.50, y=-60.00, z=5.50] died: Elder був убитий
-[14:46:11] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Giant'/545, l='ServerLevel[citest]', x=3.50, y=-60.00, z=5.50] died: Giant був убитий
-[14:46:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 4 сутностей]
-[14:46:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 8.500000, -60.000000, 6.500000]
-[14:46:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
-[14:46:18] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS npc_gun_damages [zombie health 5.0]
-[14:46:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Gunner'/550, l='ServerLevel[citest]', x=0.50, y=-60.00, z=3.50] died: Gunner був убитий
-[14:46:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 2 сутностей]
-[14:46:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
-[14:46:29] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS npc_bow_damages [zombie health 0.0]
-[14:46:29] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Bowman'/554, l='ServerLevel[citest]', x=0.50, y=-60.00, z=3.50] died: Bowman був убитий
-[14:46:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито: Bowman]
-[14:46:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:46:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Новий квест: Нічна варта
-[14:46:38] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS quest_starts [[zombie_hunt]]
-[14:46:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
-[14:46:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Застосовано 100.0 шкоди для: Зомбі]
-[14:46:41] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS quest_counts_kill [1]
-[14:46:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видано 5 [Смарагд] гравцю Dev]
-[14:46:44] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 34 advancements
-[14:46:46] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS shop_buy [4 bread, 4 emeralds]
-[14:46:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видалено 8 предметів у гравця Dev]
-[14:46:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Діалог citest збережено
-[14:46:48] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS dialogue_save [[citest, elder, trader]]
-[14:46:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 2.500000]
-[14:46:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Шаблон citest_tpl збережено]
-[14:46:49] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS template [[citest_tpl]]
-[14:46:49] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Elder'/558, l='ServerLevel[citest]', x=0.50, y=-60.00, z=3.50] died: Elder був убитий
-[14:46:49] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Trader'/559, l='ServerLevel[citest]', x=2.50, y=-60.00, z=3.50] died: Trader був убитий
-[14:46:49] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Elder'/566, l='ServerLevel[citest]', x=0.50, y=-60.00, z=2.50] died: Elder був убитий
-[14:46:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 3 сутностей]
-[14:46:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 2.500000, -60.000000, 4.500000]
-[14:46:52] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Rifleman'/568, l='ServerLevel[citest]', x=0.50, y=-60.00, z=4.50] died: Rifleman був убитий
-[14:46:52] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Pistoleer'/569, l='ServerLevel[citest]', x=-0.50, y=-60.00, z=6.50] died: Pistoleer був убитий
-[14:46:52] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Sniper'/570, l='ServerLevel[citest]', x=-0.50, y=-60.00, z=2.50] died: Sniper був убитий
-[14:46:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 3 сутностей]
-[14:46:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, -6.500000]
-[14:46:57] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS patrol [(6.327445845721229, -60.0, 0.5757365798525086)]
-[14:46:57] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Patrol'/574, l='ServerLevel[citest]', x=5.52, y=-60.00, z=0.54] died: Patrol був убитий
-[14:46:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито: Patrol]
-[14:46:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:47:03] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS faction_war [31.0]
-[14:47:03] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Bandit'/576, l='ServerLevel[citest]', x=4.12, y=-59.21, z=8.50] died: Bandit убито під час битви з Villager
-[14:47:03] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Villager'/577, l='ServerLevel[citest]', x=8.35, y=-59.21, z=8.50] died: Villager убито під час битви з Bandit
-[14:47:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 2 сутностей]
-[14:47:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено свій режим гри на Режим виживання]
-[14:47:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
-[14:47:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Застосовано 1.0 шкоди для: Dev]
-[14:47:10] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS bodyguard [zombie health 0.0]
-[14:47:10] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Bodyguard'/580, l='ServerLevel[citest]', x=0.20, y=-60.00, z=3.69] died: Bodyguard був убитий
-[14:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито: Bodyguard]
-[14:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено свій режим гри на Режим творчости]
-[14:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Жодної сутности не знайдено
-[14:47:11] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Phoenix'/584, l='ServerLevel[citest]', x=3.50, y=-60.00, z=3.50] died: Phoenix був убитий
-[14:47:18] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS respawn [1]
-[14:47:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 14.500000, -60.000000, 2.500000]
-[14:47:27] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS follow [2.292531110236654]
-[14:47:28] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Phoenix'/586, l='ServerLevel[citest]', x=3.50, y=-60.00, z=3.50] died: Phoenix був убитий
-[14:47:28] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Friend'/588, l='ServerLevel[citest]', x=12.21, y=-60.00, z=2.50] died: Friend був убитий
-[14:47:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 2 сутностей]
-[14:47:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
-[14:47:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Змінено блок на 2, -60, 4]
-[14:47:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Змінено блок на 2, -60, 5]
-[14:47:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено час 18000]
-[14:47:34] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS sleeps_at_night [(2.5, -59.4375, 5.5)]
-[14:47:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено час 6000]
-[14:47:38] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS wakes_at_day []
-[14:47:39] [Render thread/INFO] [de.ci.CiClient/]: CITEST finished
-[14:47:39] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
-[14:47:39] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Від’єднано
-[14:47:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev покинув гру
-[14:47:39] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
-[14:47:39] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
-[14:47:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
-[14:47:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[citest]'/minecraft:overworld
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[citest]'/minecraft:the_end
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[citest]'/minecraft:the_nether
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (citest): All chunks are saved
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[14:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[20:06:16] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[20:06:16] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[20:06:16] [Realms Notification Availability checker #1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[20:06:20] [Render thread/INFO] [de.ci.CiClient/]: CITEST creating world
+[20:06:22] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[20:06:22] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
+[20:06:22] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[20:06:22] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./saves/citest/serverconfig/forge-server.toml is not correct. Correcting
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[20:06:22] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[20:06:23] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[20:06:23] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 0%
+[20:06:23] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 0%
+[20:06:24] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 38%
+[20:06:24] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Підготовка области відродження: 89%
+[20:06:25] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:06:25] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 1558 ms
+[20:06:25] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[20:06:25] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0
+[20:06:25] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[20:06:25] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[20:06:25] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:fef5b3ab] logged in with entity id 1 at (1.5, -60.0, 6.5)
+[20:06:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev приєднався до гри
+[20:06:26] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[20:06:32] [Render thread/INFO] [de.ci.CiClient/]: CITEST world ready
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «sendCommandFeedback» тепер установлено на: false]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «doDaylightCycle» тепер установлено на: false]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «doMobSpawning» тепер установлено на: false]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Ігрове правило «doMobLoot» тепер установлено на: false]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено час 6000]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено сонячну погоду]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 70 сутностей]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:06:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Змінено блок на 0, -59, 12]
+[20:06:33] [Render thread/INFO] [de.ci.CiClient/]: CITEST PASS content_loads [[]]
+[20:06:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
+[20:06:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AK-47]]
+[20:06:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [MP5]]
+[20:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M1911]]
+[20:06:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M870]]
+[20:06:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AWM]]
+[20:06:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AK-47]]
+[20:06:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:07:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M870]]
+[20:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
+[20:07:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Глушник]]
+[20:07:10] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS attach_and_mode [{Ammo:30,Semi:1b,Suppressor:1b}]
+[20:07:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AK-47]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [MP5]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M1911]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M870]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [AWM]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Осколкова граната]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Глушник]]
+[20:07:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Рукоятка]]
+[20:07:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видалено 9 предметів у гравця Dev]
+[20:07:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
+[20:07:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
+[20:07:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:07:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev отримав досягнення [Мисливець на монстрів]
+[20:07:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev отримав досягнення [Мисливець на монстрів]
+[20:07:17] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
+[20:07:18] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS player_gun_damages [zombie health 0.0]
+[20:07:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [M4A1]]
+[20:07:24] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS reload [30]
+[20:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 78 сутностей]
+[20:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
+[20:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Замінено слот Dev на [Осколкова граната]]
+[20:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:07:30] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS grenade_damages [zombie health 0.0]
+[20:07:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 105 сутностей]
+[20:07:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видалено 4 предметів у гравця Dev]
+[20:07:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:07:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на -6.500000, -60.000000, 3.500000]
+[20:07:36] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Guard'/511, l='ServerLevel[citest]', x=-2.50, y=-60.00, z=5.50] died: Guard був убитий
+[20:07:36] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Archer'/512, l='ServerLevel[citest]', x=-0.50, y=-60.00, z=5.50] died: Archer був убитий
+[20:07:36] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Elder'/513, l='ServerLevel[citest]', x=1.50, y=-60.00, z=5.50] died: Elder був убитий
+[20:07:36] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Giant'/514, l='ServerLevel[citest]', x=3.50, y=-60.00, z=5.50] died: Giant був убитий
+[20:07:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 4 сутностей]
+[20:07:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 8.500000, -60.000000, 6.500000]
+[20:07:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
+[20:07:44] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS npc_gun_damages [zombie health 5.0]
+[20:07:44] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Gunner'/519, l='ServerLevel[citest]', x=0.50, y=-60.00, z=3.50] died: Gunner був убитий
+[20:07:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 2 сутностей]
+[20:07:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
+[20:07:55] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS npc_bow_damages [zombie health 0.0]
+[20:07:55] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Bowman'/523, l='ServerLevel[citest]', x=0.50, y=-60.00, z=3.50] died: Bowman був убитий
+[20:07:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито: Bowman]
+[20:07:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:08:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Новий квест: Нічна варта
+[20:08:04] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS quest_starts [[zombie_hunt]]
+[20:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
+[20:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Застосовано 100.0 шкоди для: Зомбі]
+[20:08:07] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS quest_counts_kill [1]
+[20:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видано 5 [Смарагд] гравцю Dev]
+[20:08:10] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 34 advancements
+[20:08:11] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS shop_buy [4 bread, 4 emeralds]
+[20:08:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Видалено 8 предметів у гравця Dev]
+[20:08:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Діалог citest збережено
+[20:08:13] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS dialogue_save [[citest, elder, trader]]
+[20:08:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 2.500000]
+[20:08:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Шаблон citest_tpl збережено]
+[20:08:14] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS template [[citest_tpl]]
+[20:08:15] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Elder'/527, l='ServerLevel[citest]', x=0.50, y=-60.00, z=3.50] died: Elder був убитий
+[20:08:15] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Trader'/528, l='ServerLevel[citest]', x=2.50, y=-60.00, z=3.50] died: Trader був убитий
+[20:08:15] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Elder'/535, l='ServerLevel[citest]', x=0.50, y=-60.00, z=2.50] died: Elder був убитий
+[20:08:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 3 сутностей]
+[20:08:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 2.500000, -60.000000, 4.500000]
+[20:08:18] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Rifleman'/537, l='ServerLevel[citest]', x=0.50, y=-60.00, z=4.50] died: Rifleman був убитий
+[20:08:18] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Pistoleer'/538, l='ServerLevel[citest]', x=-0.50, y=-60.00, z=6.50] died: Pistoleer був убитий
+[20:08:18] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Sniper'/539, l='ServerLevel[citest]', x=-0.50, y=-60.00, z=2.50] died: Sniper був убитий
+[20:08:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 3 сутностей]
+[20:08:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, -6.500000]
+[20:08:22] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS patrol [(6.327445845721229, -60.0, 0.5757365798525086)]
+[20:08:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Patrol'/543, l='ServerLevel[citest]', x=5.52, y=-60.00, z=0.54] died: Patrol був убитий
+[20:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито: Patrol]
+[20:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:08:28] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS faction_war [34.0]
+[20:08:28] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Bandit'/545, l='ServerLevel[citest]', x=4.48, y=-59.17, z=8.50] died: Bandit убито під час битви з Villager
+[20:08:28] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Villager'/546, l='ServerLevel[citest]', x=7.00, y=-59.06, z=8.50] died: Villager убито під час битви з Bandit
+[20:08:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 2 сутностей]
+[20:08:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено свій режим гри на Режим виживання]
+[20:08:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Викликано нову сутність: Зомбі]
+[20:08:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Застосовано 1.0 шкоди для: Dev]
+[20:08:35] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS bodyguard [zombie health 0.0]
+[20:08:35] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Bodyguard'/549, l='ServerLevel[citest]', x=0.46, y=-60.00, z=3.46] died: Bodyguard був убитий
+[20:08:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито: Bodyguard]
+[20:08:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено свій режим гри на Режим творчости]
+[20:08:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:08:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Жодної сутности не знайдено
+[20:08:37] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Phoenix'/553, l='ServerLevel[citest]', x=3.50, y=-60.00, z=3.50] died: Phoenix був убитий
+[20:08:44] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS respawn [1]
+[20:08:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 14.500000, -60.000000, 2.500000]
+[20:08:53] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS follow [2.292531110236654]
+[20:08:53] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Phoenix'/555, l='ServerLevel[citest]', x=3.50, y=-60.00, z=3.50] died: Phoenix був убитий
+[20:08:53] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NpcEntity['Friend'/557, l='ServerLevel[citest]', x=12.21, y=-60.00, z=2.50] died: Friend був убитий
+[20:08:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Убито 2 сутностей]
+[20:08:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Телепортовано Dev на 0.500000, -60.000000, 0.500000]
+[20:08:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Змінено блок на 2, -60, 4]
+[20:08:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Змінено блок на 2, -60, 5]
+[20:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено час 18000]
+[20:09:00] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS sleeps_at_night [(2.5, -59.4375, 5.5)]
+[20:09:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Dev: Установлено час 6000]
+[20:09:03] [Server thread/INFO] [de.ci.CiClient/]: CITEST PASS wakes_at_day []
+[20:09:04] [Render thread/INFO] [de.ci.CiClient/]: CITEST finished
+[20:09:04] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[20:09:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Від’єднано
+[20:09:04] [Server thread/INFO] [minecraft/MinecraftServer]: Dev покинув гру
+[20:09:04] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[20:09:04] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:09:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:09:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[citest]'/minecraft:overworld
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[citest]'/minecraft:the_nether
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[citest]'/minecraft:the_end
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (citest): All chunks are saved
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:09:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -196,5 +196,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 58s
+BUILD SUCCESSFUL in 4m 59s
 10 actionable tasks: 10 executed
