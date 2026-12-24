@@ -11,6 +11,12 @@ import dev.storyfolk.server.ContentManager;
 import dev.storyfolk.server.StoryData;
 import net.minecraft.world.item.BowItem;
 import dev.storyfolk.server.StoryService;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -63,7 +69,12 @@ public class NpcEntity extends PathfinderMob {
     private static final EntityDataAccessor<Float> SCALE =
             SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.FLOAT);
 
+    private static final EntityDataAccessor<String> ANIMATION =
+            SynchedEntityData.defineId(NpcEntity.class, EntityDataSerializers.STRING);
+
     private NpcProfile profile = new NpcProfile();
+    private int lastSwing;
+    private boolean wasFighting;
     private Player talkPartner;
     private int talkTicks;
     private int speechTicks;
@@ -105,29 +116,64 @@ public class NpcEntity extends PathfinderMob {
     // тому profile читається лише всередині методів, які виконуються пізніше.
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new OpenDoorGoal(this, true));
+        goalSelector.addGoal(0, new FloatGoal(this) {
+            @Override
+            public boolean canUse() {
+                return profile.swim && super.canUse();
+            }
+        });
+        goalSelector.addGoal(1, new OpenDoorGoal(this, true) {
+            @Override
+            public boolean canUse() {
+                return profile.openDoors && super.canUse();
+            }
+        });
+        goalSelector.addGoal(1, new PanicGoal(this, 1.5D) {
+            @Override
+            public boolean canUse() {
+                return "FLEE".equals(profile.onAttack) && super.canUse();
+            }
+        });
         goalSelector.addGoal(2, new NpcBowGoal(this));
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true) {
             @Override
             public boolean canUse() {
-                return !hasBow() && super.canUse();
+                return !hasBow() && !"FLEE".equals(profile.onAttack) && super.canUse();
             }
 
             @Override
             public boolean canContinueToUse() {
                 return !hasBow() && super.canContinueToUse();
             }
+
+            @Override
+            protected double getAttackReachSqr(LivingEntity target) {
+                double reach = Math.sqrt(super.getAttackReachSqr(target)) + profile.meleeReach;
+                return reach * reach;
+            }
+
+            @Override
+            protected void checkAndPerformAttack(LivingEntity target, double distance) {
+                if (distance > getAttackReachSqr(target) || tickCount - lastSwing < profile.meleeDelay) return;
+                lastSwing = tickCount;
+                swing(InteractionHand.MAIN_HAND);
+                doHurtTarget(target);
+            }
         });
         goalSelector.addGoal(3, new NpcRoutineGoal(this));
-        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F) {
+            @Override
+            public boolean canUse() {
+                return profile.lookAtPlayers && super.canUse();
+            }
+        });
         goalSelector.addGoal(9, new RandomLookAroundGoal(this));
 
         targetSelector.addGoal(1, new NpcGuardGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this) {
             @Override
             public boolean canUse() {
-                return profile.retaliates && super.canUse();
+                return "FIGHT".equals(profile.onAttack) && super.canUse();
             }
         });
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, 10, true, false, null) {
@@ -167,6 +213,14 @@ public class NpcEntity extends PathfinderMob {
         if (level() instanceof ServerLevel server && profile.respawnSeconds > 0 && !isRemoved() && !dead) {
             StoryData.get(server.getServer()).scheduleRespawn(server, profile);
         }
+        String last = level().isClientSide || dead ? "" : randomLine(profile.deathLines);
+        if (!last.isEmpty()) {
+            for (Player player : level().players()) {
+                if (player.distanceToSqr(this) < 256.0D) {
+                    player.sendSystemMessage(Component.literal(profile.name + ": " + last));
+                }
+            }
+        }
         super.die(source);
     }
 
@@ -179,6 +233,7 @@ public class NpcEntity extends PathfinderMob {
         entityData.define(TITLE, "");
         entityData.define(SPEECH, "");
         entityData.define(SCALE, 1.0F);
+        entityData.define(ANIMATION, "NONE");
     }
 
     public NpcProfile profile() {
@@ -189,13 +244,23 @@ public class NpcEntity extends PathfinderMob {
         profile = next.sanitize();
         boolean skinChanged = !profile.skin.equals(entityData.get(SKIN));
         applyProfile();
+        applyEquipment();
         setHealth(getMaxHealth());
         if (skinChanged || entityData.get(SKIN_TEXTURE).isEmpty()) loadSkin();
     }
 
     private void applyProfile() {
         setCustomName(Component.literal(profile.name));
-        setCustomNameVisible(true);
+        setCustomNameVisible(profile.showName);
+        setGlowingTag(profile.glowing);
+        setInvisible(profile.invisible);
+        setBase(Attributes.FOLLOW_RANGE, profile.aggroRange);
+        setBase(Attributes.ATTACK_KNOCKBACK, profile.knockback);
+        setBase(Attributes.KNOCKBACK_RESISTANCE, profile.knockbackResist / 100.0D);
+        xpReward = profile.xp;
+        if (getNavigation() instanceof GroundPathNavigation navigation) navigation.setCanOpenDoors(profile.openDoors);
+        entityData.set(ANIMATION, profile.animation);
+        if (!isSleeping()) setPose("SNEAK".equals(profile.animation) ? Pose.CROUCHING : Pose.STANDING);
         setBase(Attributes.MAX_HEALTH, profile.health);
         setBase(Attributes.ATTACK_DAMAGE, profile.damage);
         setBase(Attributes.MOVEMENT_SPEED, profile.speed);
@@ -262,9 +327,104 @@ public class NpcEntity extends PathfinderMob {
     }
 
     public void sayRandom() {
-        if (profile.barks.isEmpty()) return;
-        String[] lines = profile.barks.split("\\|");
-        if (lines.length > 0) say(lines[random.nextInt(lines.length)].strip());
+        sayFrom(profile.barks);
+    }
+
+    public void sayFrom(String lines) {
+        String line = randomLine(lines);
+        if (!line.isEmpty()) say(line);
+    }
+
+    private String randomLine(String lines) {
+        if (lines.isEmpty()) return "";
+        String[] parts = lines.split("\\|");
+        return parts.length == 0 ? "" : parts[random.nextInt(parts.length)].strip();
+    }
+
+    private void healNearby() {
+        for (LivingEntity other : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(6.0D),
+                e -> e != this && e.isAlive() && (e instanceof Player || e instanceof NpcEntity))) {
+            if (other != getTarget() && other.getHealth() < other.getMaxHealth()) other.heal(2.0F);
+        }
+    }
+
+    public String animation() {
+        return entityData.get(ANIMATION);
+    }
+
+    // ---------- інвентар ----------
+
+    public static ItemStack parseStack(String snbt) {
+        if (snbt == null || snbt.isEmpty()) return ItemStack.EMPTY;
+        try {
+            return ItemStack.of(TagParser.parseTag(snbt));
+        } catch (CommandSyntaxException e) {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    private static String writeStack(ItemStack stack) {
+        return stack.isEmpty() ? "" : stack.save(new CompoundTag()).toString();
+    }
+
+    private void applyEquipment() {
+        EquipmentSlot[] slots = EquipmentSlot.values();
+        for (int i = 0; i < Math.min(slots.length, profile.equipment.size()); i++) {
+            setItemSlot(slots[i], parseStack(profile.equipment.get(i)));
+        }
+    }
+
+    private void rememberEquipment() {
+        profile.equipment.clear();
+        for (EquipmentSlot slot : EquipmentSlot.values()) profile.equipment.add(writeStack(getItemBySlot(slot)));
+    }
+
+    public void setEquipment(EquipmentSlot slot, ItemStack stack) {
+        setItemSlot(slot, stack.copy());
+        rememberEquipment();
+    }
+
+    public ItemStack drop(int index) {
+        return index < profile.drops.size() ? parseStack(profile.drops.get(index)) : ItemStack.EMPTY;
+    }
+
+    public int dropChance(int index) {
+        return index < profile.dropChances.size() ? profile.dropChances.get(index) : 100;
+    }
+
+    public void setDrop(int index, ItemStack stack) {
+        while (profile.drops.size() <= index) profile.drops.add("");
+        profile.drops.set(index, writeStack(stack));
+    }
+
+    public void setDropChance(int index, int chance) {
+        while (profile.dropChances.size() <= index) profile.dropChances.add(100);
+        profile.dropChances.set(index, chance);
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean byPlayer) {
+        super.dropCustomDeathLoot(source, looting, byPlayer);
+        for (int i = 0; i < NpcProfile.DROP_SLOTS; i++) {
+            ItemStack stack = drop(i);
+            if (!stack.isEmpty() && random.nextInt(100) < dropChance(i)) spawnAtLocation(stack);
+        }
+    }
+
+    @Override
+    public boolean killedEntity(ServerLevel level, LivingEntity victim) {
+        sayFrom(profile.killLines);
+        return super.killedEntity(level, victim);
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return (profile != null && profile.fireImmune) || super.fireImmune();
+    }
+
+    @Override
+    public boolean canBeAffected(MobEffectInstance effect) {
+        return !profile.potionImmune && super.canBeAffected(effect);
     }
 
     /** Броня гравця та предмет із лівої руки (як зброя). */
@@ -274,6 +434,7 @@ public class NpcEntity extends PathfinderMob {
             setItemSlot(slot, player.getItemBySlot(slot).copy());
         }
         setItemSlot(EquipmentSlot.MAINHAND, player.getOffhandItem().copy());
+        rememberEquipment();
     }
 
     @Override
@@ -283,9 +444,16 @@ public class NpcEntity extends PathfinderMob {
         if (level().isClientSide) return;
         if (talkTicks > 0) tickTalking();
         if (isSleeping() && (getTarget() != null || talkTicks > 0 || !"SCHEDULE".equals(profile.behavior))) stopSleeping();
-        if (tickCount % 40 == 0 && getTarget() == null && getHealth() < getMaxHealth()) heal(1.0F);
+        if (tickCount % 20 == 0 && isAlive() && getHealth() < getMaxHealth()) {
+            double amount = getTarget() == null ? profile.regen : profile.combatRegen;
+            if (amount > 0) heal((float) amount);
+        }
+        if (tickCount % 60 == 0 && "HEALER".equals(profile.job)) healNearby();
+        boolean fighting = getTarget() != null;
+        if (fighting && !wasFighting) sayFrom(profile.attackLines);
+        wasFighting = fighting;
         if (speechTicks > 0 && --speechTicks == 0) entityData.set(SPEECH, "");
-        if (!profile.barks.isEmpty() && --speechDelay <= 0) {
+        if (!fighting && !profile.barks.isEmpty() && --speechDelay <= 0) {
             speechDelay = 300 + random.nextInt(400);
             if (level().getNearestPlayer(this, 10.0D) != null) sayRandom();
         }
@@ -309,6 +477,7 @@ public class NpcEntity extends PathfinderMob {
             if (stack.getItem() instanceof NpcWandItem wand) {
                 wand.useOnNpc(serverPlayer, stack, this);
             } else {
+                sayFrom(profile.interactLines);
                 StoryService.interact(serverPlayer, this);
             }
         }
@@ -318,7 +487,15 @@ public class NpcEntity extends PathfinderMob {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (profile.invulnerable && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
-        return super.hurt(source, amount);
+        if (profile.fireImmune && source.is(DamageTypeTags.IS_FIRE)) return false;
+        if (profile.fallImmune && source.is(DamageTypeTags.IS_FALL)) return false;
+        if (profile.drownImmune && source.is(DamageTypeTags.IS_DROWNING)) return false;
+        double resist = 0;
+        if (source.is(DamageTypeTags.IS_PROJECTILE)) resist = profile.arrowResist;
+        else if (source.is(DamageTypeTags.IS_EXPLOSION)) resist = profile.explosionResist;
+        else if (source.getDirectEntity() instanceof LivingEntity) resist = profile.meleeResist;
+        if (resist >= 100) return false;
+        return super.hurt(source, (float) (amount * (1.0D - resist / 100.0D)));
     }
 
     @Override

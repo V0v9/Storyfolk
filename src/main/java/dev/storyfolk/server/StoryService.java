@@ -13,6 +13,7 @@ import dev.storyfolk.core.Rules;
 import dev.storyfolk.core.Shop;
 import dev.storyfolk.core.Views;
 import dev.storyfolk.entity.NpcEntity;
+import dev.storyfolk.menu.NpcInventoryMenu;
 import dev.storyfolk.item.NpcWandItem;
 import dev.storyfolk.network.Network;
 import net.minecraft.network.chat.Component;
@@ -139,11 +140,16 @@ public final class StoryService {
             next.home = old.home;
             next.work = old.work;
             next.patrol = old.patrol;
+            // інвентар змінюється лише через свій екран
+            next.equipment = old.equipment;
+            next.drops = old.drops;
+            next.dropChances = old.dropChances;
             if (request.clearPatrol) next.patrol.clear();
             next.followPlayer = "FOLLOW".equals(next.behavior) ? player.getUUID().toString() : "";
             npc.setProfile(next);
         }
         if (request.copyEquipment) npc.copyEquipment(player);
+        if (request.openInventory) NpcInventoryMenu.open(player, npc);
     }
 
     private static NpcEntity npcFor(ServerPlayer player, int id, double range) {

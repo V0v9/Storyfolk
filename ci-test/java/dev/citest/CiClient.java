@@ -5,7 +5,9 @@ import dev.frontline.Frontline;
 import dev.frontline.GunItem;
 import dev.storyfolk.client.screen.JournalScreen;
 import dev.storyfolk.core.Dialogue;
+import dev.storyfolk.client.screen.NpcEditorScreen;
 import dev.storyfolk.core.NpcProfile;
+import dev.storyfolk.menu.NpcInventoryMenu;
 import dev.storyfolk.core.Views;
 import dev.storyfolk.entity.NpcEntity;
 import dev.storyfolk.network.Network;
@@ -392,6 +394,70 @@ public final class CiClient {
         }));
         at(20, () -> server(player -> StoryService.openEditor(player, npc(player, "Elder"))));
         at(30, () -> shot("screen_editor"));
+        int[] tabs = {NpcEditorScreen.STATS, NpcEditorScreen.RESISTS, NpcEditorScreen.AI,
+                NpcEditorScreen.ADVANCED, NpcEditorScreen.GLOBAL};
+        for (int tab : tabs) {
+            at(3, () -> ((NpcEditorScreen) mc.screen).showTab(tab));
+            at(8, () -> shot("screen_editor_tab" + tab));
+        }
+        // інвентар: екран, копія предмета в слот, шанс випадіння
+        at(5, () -> server(player -> {
+            player.getInventory().setItem(9, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 3));
+            NpcInventoryMenu.open(player, npc(player, "Elder"));
+        }));
+        at(20, () -> {
+            var menu = mc.player.containerMenu;
+            mc.gameMode.handleInventoryMouseClick(menu.containerId, NpcInventoryMenu.GHOSTS, 0,
+                    net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
+            mc.gameMode.handleInventoryMouseClick(menu.containerId, NpcInventoryMenu.EQUIPMENT, 0,
+                    net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
+            mc.gameMode.handleInventoryMouseClick(menu.containerId, NpcInventoryMenu.GHOSTS, 0,
+                    net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
+            mc.gameMode.handleInventoryMouseClick(menu.containerId, 0, 0,
+                    net.minecraft.world.inventory.ClickType.PICKUP, mc.player);
+            mc.gameMode.handleInventoryButtonClick(menu.containerId, 0);
+        });
+        at(15, () -> {
+            shot("screen_inventory");
+            server(player -> {
+                var elder = npc(player, "Elder");
+                check("inventory_drop", elder.drop(0).getCount() == 3 && elder.dropChance(0) == 75,
+                        elder.drop(0) + " " + elder.dropChance(0));
+            });
+        });
+        at(5, () -> {
+            mc.player.closeContainer();
+            cmd("clear @p");
+        });
+        at(10, () -> server(player -> {
+            spawnNpc(player, -3, 3, "Looter", p -> {
+                p.invulnerable = false;
+                p.fireImmune = true;
+                p.meleeResist = 100;
+                p.drops.add("{id:\"minecraft:diamond\",Count:2b}");
+                p.equipment.addAll(java.util.List.of("{id:\"minecraft:iron_sword\",Count:1b}"));
+                p.animation = "SIT";
+            }, null);
+        }));
+        at(20, () -> {
+            cmd("tp @p -2.5 -60 0.5 0 10");
+            server(player -> {
+                var looter = npc(player, "Looter");
+                boolean hurt = looter.hurt(looter.damageSources().onFire(), 5.0F)
+                        || looter.hurt(looter.damageSources().playerAttack(player), 5.0F);
+                check("resists", !hurt && looter.getMainHandItem().is(net.minecraft.world.item.Items.IRON_SWORD),
+                        looter.getHealth() + " " + looter.getMainHandItem());
+            });
+        });
+        at(10, () -> shot("npc_sitting"));
+        at(5, () -> server(player -> npc(player, "Looter").kill()));
+        at(10, () -> server(player -> {
+            int found = player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    player.getBoundingBox().inflate(12.0D),
+                    e -> e.getItem().is(net.minecraft.world.item.Items.DIAMOND)).size();
+            check("drops_on_death", found > 0, found);
+        }));
+        at(5, () -> cmd("kill @e[type=minecraft:item]"));
         at(5, () -> {
             mc.setScreen(null);
             Views.DialogueFile file = new Views.DialogueFile();

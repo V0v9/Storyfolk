@@ -20,7 +20,7 @@ public class NpcBowGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return npc.hasBow() && npc.getTarget() != null && npc.getTarget().isAlive();
+        return npc.hasBow() && !"FLEE".equals(npc.profile().onAttack) && npc.getTarget() != null && npc.getTarget().isAlive();
     }
 
     @Override
@@ -47,12 +47,12 @@ public class NpcBowGoal extends Goal {
         if (visible && npc.distanceToSqr(target) < 225.0D) npc.getNavigation().stop();
         else npc.getNavigation().moveTo(target, 1.0D);
         if (--cooldown > 0 || !visible) return;
-        cooldown = 30;
+        cooldown = npc.profile().rangedDelay;
         Arrow arrow = new Arrow(npc.level(), npc);
         double dx = target.getX() - npc.getX();
         double dz = target.getZ() - npc.getZ();
         double dy = target.getY(0.33D) - arrow.getY() + Math.sqrt(dx * dx + dz * dz) * 0.2D;
-        arrow.shoot(dx, dy, dz, 1.6F, 4.0F);
+        arrow.shoot(dx, dy, dz, 1.6F, (float) npc.profile().rangedSpread);
         arrow.setBaseDamage(Math.max(1.0D, npc.profile().damage / 2.0D));
         arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         npc.playSound(SoundEvents.ARROW_SHOOT, 1.0F, 1.0F);

@@ -20,6 +20,7 @@ public final class Views {
         public int entityId;
         public NpcProfile profile;
         public boolean copyEquipment;
+        public boolean openInventory;
         public boolean clearPatrol;
         public boolean delete;
     }

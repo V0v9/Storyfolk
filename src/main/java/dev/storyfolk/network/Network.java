@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 
 /** Один тип пакета: назва операції та JSON. */
 public final class Network {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(StoryFolk.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 

@@ -10,6 +10,7 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -23,9 +24,9 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
     private final PlayerModel<NpcEntity> slimModel;
 
     public NpcRenderer(EntityRendererProvider.Context context) {
-        super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+        super(context, new Model(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
         wideModel = model;
-        slimModel = new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
+        slimModel = new Model(context.bakeLayer(ModelLayers.PLAYER_SLIM), true);
         addLayer(new HumanoidArmorLayer<>(this,
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
                 new HumanoidArmorModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)),
@@ -39,7 +40,11 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
         model.rightArmPose = armPose(npc, InteractionHand.MAIN_HAND);
         model.leftArmPose = armPose(npc, InteractionHand.OFF_HAND);
         model.crouching = npc.isCrouching();
+        pose.pushPose();
+        // сидячи тулуб опускається на висоту ніг
+        if ("SIT".equals(npc.animation())) pose.translate(0.0D, -0.6D * npc.getScale(), 0.0D);
         super.render(npc, yaw, partialTicks, pose, buffer, light);
+        pose.popPose();
     }
 
     private static HumanoidModel.ArmPose armPose(NpcEntity npc, InteractionHand hand) {
@@ -69,6 +74,14 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
                                  MultiBufferSource buffer, int light) {
         pose.pushPose();
         pose.translate(0.0D, 0.08D * npc.getScale(), 0.0D);
+        if (!npc.isCustomNameVisible()) {
+            if (!npc.speech().isEmpty()) {
+                super.renderNameTag(npc, Component.literal(npc.speech()).withStyle(ChatFormatting.YELLOW),
+                        pose, buffer, light);
+            }
+            pose.popPose();
+            return;
+        }
         if (!npc.title().isEmpty()) {
             super.renderNameTag(npc, Component.literal(npc.title()).withStyle(ChatFormatting.AQUA),
                     pose, buffer, light);
@@ -81,5 +94,18 @@ public class NpcRenderer extends HumanoidMobRenderer<NpcEntity, PlayerModel<NpcE
                     pose, buffer, light);
         }
         pose.popPose();
+    }
+
+    private static final class Model extends PlayerModel<NpcEntity> {
+        private Model(ModelPart root, boolean slim) {
+            super(root, slim);
+        }
+
+        @Override
+        public void setupAnim(NpcEntity npc, float limbSwing, float limbAmount, float age, float headYaw,
+                              float headPitch) {
+            if ("SIT".equals(npc.animation())) riding = true;
+            super.setupAnim(npc, limbSwing, limbAmount, age, headYaw, headPitch);
+        }
     }
 }

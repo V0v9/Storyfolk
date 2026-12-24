@@ -2,6 +2,9 @@ package dev.storyfolk.client;
 
 import dev.storyfolk.ModRegistry;
 import dev.storyfolk.StoryFolk;
+import dev.storyfolk.client.screen.NpcInventoryScreen;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -22,6 +25,11 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModRegistry.NPC.get(), NpcRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void screens(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> MenuScreens.register(ModRegistry.INVENTORY.get(), NpcInventoryScreen::new));
     }
 
     @SubscribeEvent

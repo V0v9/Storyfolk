@@ -2,6 +2,9 @@ package dev.storyfolk;
 
 import dev.storyfolk.entity.NpcEntity;
 import dev.storyfolk.item.NpcWandItem;
+import dev.storyfolk.menu.NpcInventoryMenu;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
@@ -22,6 +25,12 @@ public final class ModRegistry {
             DeferredRegister.create(ForgeRegistries.ITEMS, StoryFolk.MODID);
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, StoryFolk.MODID);
+
+    private static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, StoryFolk.MODID);
+
+    public static final RegistryObject<MenuType<NpcInventoryMenu>> INVENTORY = MENUS.register("inventory",
+            () -> new MenuType<>(NpcInventoryMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     public static final RegistryObject<EntityType<NpcEntity>> NPC = ENTITIES.register("npc",
             () -> EntityType.Builder.<NpcEntity>of(NpcEntity::new, MobCategory.MISC)
@@ -46,6 +55,7 @@ public final class ModRegistry {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        MENUS.register(bus);
     }
 
     public static void attributes(EntityAttributeCreationEvent event) {
